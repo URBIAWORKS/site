@@ -5,7 +5,8 @@
     "year": "2024",
     "sortDate": "2024-01-01",
     "kind": "project",
-    "thumb": "assets/img/thumbs/fulbrix_01.webp"
+    "thumb": "assets/img/thumbs/fulbrix_01.webp",
+    "side": "work"
   },
   {
     "slug": "parkline",
@@ -13,13 +14,15 @@
     "year": "2025",
     "sortDate": "2025-01-01",
     "kind": "project",
-    "thumb": "assets/img/thumbs/parkline_01.webp"
+    "thumb": "assets/img/thumbs/parkline_01.webp",
+    "side": "work"
   },
   {
-    "slug": "milestone-first-site",
-    "title": "FIRST TIMELINE ONLINE",
-    "year": "2023",
-    "sortDate": "2023-01-01",
-    "kind": "milestone"
+    "slug": "architect license",
+    "title": "Architect License - IL",
+    "year": "2015",
+    "sortDate": "2015-08-28",
+    "kind": "milestone",
+    "side": "personal"
   }
 ]

@@ -6,13 +6,17 @@
 
 Read this file completely before making changes. If a request from the owner conflicts with this brief, follow the owner and say so in your reply.
 
+**Companion file: `docs/TOKENS.md` — read it too, before writing any CSS.** It is the single source of truth for every spacing, size and colour value (the gutter, caption gaps, entry spacing, strip dimensions, tile width, type sizes, colours). This brief describes *structure and behaviour*; `TOKENS.md` supplies *the numbers*. Wherever this brief would state a tunable measurement, it names the token instead. Never hardcode a token's value anywhere other than its single custom-property definition at the top of `style.css`.
+
 ---
 
 ## 1. What we are building
 
-A personal portfolio and life-timeline website for an architect/developer: a single page with a vertical spine down its centre — the owner's life line — with projects, milestones and events sitting on that spine as thumbnail tiles, oldest at the top and newest at the bottom. Clicking a tile opens that project's content in place, over the same page, with its own scroll. Nothing ever navigates away.
+A personal portfolio and life-timeline website for an architect/developer: a single page with a vertical spine down its centre — the owner's life line — with projects, milestones and events sitting on that spine as small thumbnail tiles, oldest at the top and newest at the bottom. Work projects sit on one side of the spine, personal projects on the other. Clicking a tile expands that project in place: its full-size images and text run in a horizontal strip **away from the spine, on the tile's own side**, over the timeline. Nothing ever navigates away; the timeline stays where it is.
 
-The reference for behaviour is `big.dk`: one canvas, work browsed visually, a click opens the project without a page load, closing returns you exactly where you were. Take the **behaviour**, not the code or the artwork.
+**There is one design for all screen sizes.** Phone, tablet, laptop, desktop: the same centred spine, the same work-left/personal-right placement, the same expansion behaviour. The site does not reorganise itself by breakpoint; it only scales.
+
+The reference for behaviour is `big.dk`: one canvas, work browsed visually, a click opens more without a page load. Take the **behaviour**, not the code or the artwork.
 
 **The site is static.** HTML, CSS, and vanilla JavaScript only. It is hosted free on GitHub Pages.
 
@@ -25,7 +29,9 @@ The reference for behaviour is `big.dk`: one canvas, work browsed visually, a cl
 - **One HTML page:** `index.html`. There are no other pages; project content appears within that page.
 - **All content comes from JSON files** in `data/`. Do not hard-code project content into HTML.
 - **Vanilla JavaScript only**, in one file (`assets/js/timeline.js`) unless a clear reason appears to split it.
-- **Background is pure white (`#ffffff`) everywhere.** The project view, the timeline, the tiles' gutters, the 404 page — all white. No panels, cards or shading with tinted backgrounds. Structure comes from space and hairline rules, not fills.
+- **Background is pure white (`--paper`) everywhere.** The strip, the timeline, the tiles' gutters, the 404 page — all white. No tinted fills. Structure comes from space and hairline rules, not fills.
+- **One design, every width.** No mobile layout, no breakpoint reorganisation. Media queries may adjust *sizes only* (tile and strip widths), never structure or placement logic.
+- **All measurements come from `docs/TOKENS.md`.** No magic numbers in the CSS or JS; every spacing, size and colour is a custom property defined once and consumed by reference. Changing a token changes the layout; nothing else may need to change with it.
 - **Everything must work by opening the site on a phone**, on a laptop, and with the keyboard alone.
 - **The repository is public.** Do not add anything the owner would not want public.
 
@@ -33,20 +39,41 @@ The reference for behaviour is `big.dk`: one canvas, work browsed visually, a cl
 
 ## 3. The interaction model — read this twice
 
-This section is the part most likely to be got wrong. It is one page, one scrollable timeline, and a project view that opens over it.
+This section is the part most likely to be got wrong. It is one page, one scrollable timeline, and a horizontal strip of project assets that expands out of a clicked tile, over the timeline's own half of the page.
 
 ### 3.1 The canvas
 
 - On load: the timeline, fully rendered from `data/timeline.json`.
 - The page is **pure white**, edge to edge, all the way down. No header bar, no footer bar, no coloured bands, no background image, no grain or gradient. At most a small fixed wordmark and a fixed "about/contact" text link in a corner.
-- A **single thin hairline runs vertically down the exact centre of the page**, from the top edge of the document to the bottom edge. It is the spine — the owner's life line. It is `1px`, a light ink tone (e.g. `rgba(0,0,0,.18)`), and it is the only continuous rule on the page.
-- **Entries sit on the spine at their date**, alternating left and right of it: the first entry left, the next right, and so on. Each tile is joined to the spine by a short horizontal tick (about 24 px) at the tile's top edge. The spine stays visible between and beyond the tiles.
-- **Time runs downward.** Entries are ordered by `sortDate` **ascending: oldest at the top, newest at the bottom**. The document is exactly as tall as the entries need; no fixed-height viewport tricks.
-- All tiles are the **same width** (around 46% of the page width, capped near 520 px, with a clear gutter from the spine, never overlapping it). Heights vary with the image's aspect ratio. The first tile starts one tile-height below the top of the page so the spine reads above it; the last tile ends above the bottom of the page for the same reason.
-- A tile is: the thumbnail image, then the title and year beneath it in small type. **A tile without an image is still a tile** — same width, same position on the spine, holding just the year and title (plus optional one-line description). It must not collapse or look broken.
-- Breakpoints:
-  - **≥ 900 px:** spine centred, tiles alternating either side.
-  - **< 900 px:** the spine moves to a left rail about 24 px in from the left edge; every tile sits to the right of it, full remaining width, in a single vertical column, oldest at the top. Ticks are horizontal, short, from rail to tile.
+- A **single thin hairline runs vertically down the exact centre of the page**, from the top edge of the document to the bottom edge, at every screen width. It is the spine — the owner's life line. Its colour is `--spine`; it is the only continuous rule on the page.
+
+#### Tile placement
+
+- **Entries sit on the spine at their date. Which side is decided by the entry's `side` field, never by alternation and never by screen width:**
+  - `side: "work"` → the tile sits **left of the spine**, its **spine-facing edge** (the right edge) at a distance of `var(--gutter)` from the spine.
+  - `side: "personal"` → the tile sits **right of the spine**, its **spine-facing edge** (the left edge) at a distance of `var(--gutter)` from the spine.
+- The gutter distance is a **position** constraint measured from the spine inward — never achieved by computing tile widths from percentages. See the implementation note below.
+
+**Implementation note (use this technique):** build each timeline entry as a full-width row laid out with CSS grid: `grid-template-columns: 1fr 1fr;` and `column-gap: calc(var(--gutter) * 2)` — i.e. a gap of twice the gutter whose midpoint is the spine. Place the tile in the entry's column (`side: "work"` → left column with `justify-self: end`; `side: "personal"` → right column with `justify-self: start`), and draw the spine itself as an absolutely positioned 1px element at `left: 50%` of the timeline container. With this structure the gutter distance is produced *by the grid geometry* (half the column gap on each side of the centre line) rather than calculated anywhere — it cannot drift with viewport width, and no per-side maths exists to get wrong. The tile's width is `var(--thumb-width)` with `max-width: 100%` (shrinking only when its column is narrower than that).
+- The **tick** — the short horizontal hairline joining a tile to the spine — is exactly `var(--gutter)` long, `1px` thick, drawn from the spine to the tile's top edge region. Because the gap equals the tick, the tick meets the tile exactly and never crosses it.
+
+#### Caption — the text beneath each thumbnail
+
+- **Each tile's text block sits directly beneath its thumbnail**, separated from the image by `var(--tile-caption-gap)`.
+- The text block spans the **same width as the thumbnail above it**, and is **justified to the tile's spine-facing edge** — the same edge that faces the spine:
+  - `side: "work"` (tile left of the spine, spine-facing edge = right edge): text is **right-aligned**, flush with the thumbnail's right edge.
+  - `side: "personal"` (tile right of the spine, spine-facing edge = left edge): text is **left-aligned**, flush with the thumbnail's left edge.
+- This alignment holds at **every** screen width. The text block shares the tile's gutter inset from the spine.
+- The text block contains, in order: title line, then year line (with the small kind label). The space **between the two lines** is `var(--tile-caption-leading)`.
+- The image and its text block move as one unit; the caption never separates from, overlaps, or offsets from its thumbnail.
+
+#### Vertical rhythm between entries
+
+- Entries are separated vertically by `var(--entry-gap)` — the standard, uniform spacing between one entry and the next.
+- **Stretch spacing, selectively:** an entry may optionally declare `"spaceAfter": <number>` in `data/timeline.json` — a multiplier applied to `--entry-gap` after that entry (e.g. `spaceAfter: 2` → double the standard gap; `0.5` → half). Use it when the owner wants extra breathing room around a particular entry (a gap in the life story, a chapter break). Ordering never changes; entries remain strictly chronological by `sortDate` ascending — spacing adjusts, sequence does not.
+- **Time runs downward: oldest at the top, newest at the bottom.** The document is exactly as tall as the entries need; no fixed-height viewport tricks.
+- All thumbnails are `var(--thumb-width)` wide. Heights vary with the image's aspect ratio; nothing is stretched.
+- A tile without an image is still a tile — same width, same side of the spine, same gutter inset, holding just the year and title (plus optional one-line description), aligned as above. Its caption gap applies identically. It must not collapse or look broken.
 - No hover behaviour exists anywhere on the site. Not for tiles, not for images, not for links.
 
 ### 3.2 Scrolling — how it must feel
@@ -54,44 +81,41 @@ This section is the part most likely to be got wrong. It is one page, one scroll
 - **Native browser scrolling only.** The page is a long vertical document; the user scrolls it with wheel, trackpad, touch, keyboard or scrollbar. Do not intercept, smooth, hijack, snap, parallax, or translate the page on scroll. No scroll-driven animation. No "reveal on scroll" that hides content until it enters the viewport.
 - The scrollbar stays visible. The scroll position is real and belongs to the document.
 - Scrolling is free in both directions at all speeds. Nothing is pinned or stuck.
-- The only concession to motion is the project view opening and closing, described below — under 250 ms, ease-out, nothing else moves.
+- **The timeline stays scrollable at all times,** including while a strip is open. There is no scroll locking anywhere in this site.
+- The only concession to motion is the strip opening and closing, described below — under 250 ms, ease-out, nothing else moves.
 
-### 3.3 Opening a project
+### 3.3 Opening a project — the horizontal strip
 
-- **A click or tap on a tile** opens the project view. Tiles are real `button` (or `a`) elements, focusable and activatable by Enter/Space.
-- Opening sets the URL hash to `index.html#/entry/<slug>`. Loading that URL directly opens the timeline with that project view already open, the timeline scrolled to that tile behind it.
-- **The project view is a full-viewport layer** (fixed, fills the window, pure white background, above the timeline, z-index above everything). It is opaque: while it is open the timeline is not visible behind it and cannot be interacted with.
-- **The timeline does not move when the view opens.** Its scroll position is left exactly as it was, and is exactly restored when the view closes. This is the BIG behaviour: you return to the same place on the canvas.
-- **The project view has its own scroll.** It scrolls top to bottom like a normal document: title block, then the content blocks in order, then credits and links. Page scroll inside it is also native — no snapping, no hijack. This is the one screen-level decision: one project open at a time, one scroll at a time.
-- The view always opens scrolled to its top.
-- **While the view is open the document behind it must not scroll.** Lock the root scroll without changing its stored position, and release it on close with the position unchanged. (`position: fixed` body hacks that lose position are a failure.)
+- **A click or tap on a tile** opens the project's strip. Tiles are real `button` (or `a`) elements, focusable and activatable by Enter/Space.
+- Opening sets the URL hash to `index.html#/entry/<slug>`. Loading that URL directly opens the timeline with that strip already open.
+- **The strip is the expanded version of the tile, in the tile's own row, flowing away from the spine on the tile's own side:**
+  - It starts at the tile's anchor position (the same edge, at the same distance `var(--gutter)` from the spine) and extends **outward** — leftward for `work`, rightward for `personal` — across the timeline's other half and, if the content is long enough, to the window edge.
+  - While the strip is open, the tile's thumbnail is visually replaced by the strip's first image, displayed at `var(--full-height)` tall. The caption stays exactly where it was — beneath, spine-aligned as always.
+  - Every image in the strip is displayed at exactly `var(--full-height)` tall; widths follow each image's aspect ratio. The strip is therefore a uniform-height row of images at varying widths.
+  - Strip images are ordered **numerologically by their file name** — natural numeric order, so `_2` sorts before `_10`, `_01` before `_1`, treating digit runs as numbers rather than characters. The first image is the one whose number is lowest; make it deterministic and document the rule in the code.
+  - Consecutive images are separated by `var(--strip-gap)`.
+  - **After the first image comes the project's text** — its body text blocks from `data/entries/<slug>.json`, rendered as a text column of width `var(--strip-text-width)`, in the same flow as the images. Further images continue after the text. Captions sit beneath their images in timeline type.
+  - Quotes and link lists render in the strip's text flow after the text column.
+- **Horizontal scrolling:** the strip is a native horizontal scroll region (`overflow-x: auto`, scrollbar thin and unobtrusive). Trackpad swipe, shift+wheel, touch drag and scrollbar all pan it. A plain vertical wheel gesture over the strip keeps scrolling the page vertically — no wheel-to-horizontal conversion, no snapping.
+- **The strip overlays nothing.** It lives inside its entry's row: the entries below it shift down by the strip's height while it is open, and return when it closes. (The owner's scroll position never jumps when opening or closing; the document simply gets taller under the open strip.)
+- **The timeline keeps scrolling and working while a strip is open.** Other tiles stay clickable: clicking another tile closes this strip and opens that one. The strip is **non-modal** — no backdrop, nothing blocked.
 
-### 3.4 Inside the project view
+#### One strip at a time, and closing
 
-- A **close control is always visible** — fixed to the top-right corner of the view, a clear "Close" text or × control, reachable by keyboard, above the view's own scrolling content.
-- Content, in order: title, year, subtitle; then the body blocks; then external links; then credits.
-- **Body blocks:** `text` (paragraphs), `image` (with optional caption), `imagePair` (two images side by side on wide screens, stacked on mobile), `quote` (with optional attribution). Unknown block types are skipped silently, not treated as errors.
-- **External links** open in a new tab with `rel="noopener"`. They are the only ways off the site.
-- Images in the view are `loading="lazy"` except the first.
+- **Only one strip can be open at a time.** Opening another replaces it; the previous one does not linger.
+- The strip closes by any of:
+  - the **close control**: an ✕ sits at the **top right of the page** (fixed, visible whenever a strip is open, comfortably tappable);
+  - **clicking empty timeline space** — a click anywhere on the page that is not a tile, not inside the open strip, and not the close control closes the strip;
+  - clicking the currently open tile again;
+  - the Escape key;
+  - the browser Back button (and Forward must reopen it).
+- On close: the strip collapses, entries below return to their standard position, the closed tile receives keyboard focus, and the hash returns to `#/` (or is cleared). The page's scroll position never jumps as a result of opening or closing.
+- **Keyboard:** focus moves to the strip (its first image or its text) on open and returns to the triggering tile on close. Focus is not trapped: Tab may move between the strip and the rest of the timeline, since all of it is live.
 
-### 3.5 Closing and navigation
+### 3.4 Deep-link rules
 
-The view closes by any of:
-- the close control;
-- the Escape key;
-- the browser Back button (and Forward must reopen it);
-- clicking the browser's own history navigation.
-
-On close: the timeline is exactly where it was, the closed tile receives keyboard focus, the hash returns to `#/` (or is cleared), and the root scroll is unlocked.
-
-**Only one project can be open at a time.** Opening another replaces the content of the view; the previous entry does not linger.
-
-**Keyboard:** focus moves to the project view (its heading or the close control) on open, cycles within the view while it is open, and returns to the triggering tile on close.
-
-### 3.6 Deep-link rules
-
-- The hash is the single source of truth for which view is open: read it on load, write it on open, read it on `hashchange`.
-- An unknown slug fails quietly: show the timeline, no broken view, no console errors.
+- The hash is the single source of truth for which strip is open: read it on load, write it on open, read it on `hashchange`.
+- An unknown slug fails quietly: show the timeline, no broken strip, no console errors.
 - Deep links must work on the live GitHub Pages URL as a project site — see section 6.
 
 ---
@@ -109,6 +133,8 @@ An array of entries, ordered by `sortDate` ascending when rendered. Only the fie
     "year": "2019",
     "sortDate": "2019-06-01",
     "kind": "project",
+    "side": "work",
+    "spaceAfter": 1,
     "thumb": "assets/img/thumbs/kitchen-extension.webp",
     "tags": ["residential", "built"]
   }
@@ -117,10 +143,12 @@ An array of entries, ordered by `sortDate` ascending when rendered. Only the fie
 
 - `slug`: lowercase, hyphenated, unique, matches the file name in `data/entries/`.
 - `kind`: one of `project`, `milestone`, `award`, `event`. Use it only to style a small label on the tile. It must not change the tile's size, position, or whether it has an image.
+- `side`: **required**, either `"work"` (tile left of the spine, caption right-aligned, strip runs leftward) or `"personal"` (tile right of the spine, caption left-aligned, strip runs rightward). This field decides placement and caption justification; `tags` is for everything else and must not affect layout.
+- `spaceAfter`: **optional**, default `1`. Multiplier applied to `--entry-gap` *after* this entry (2 = double, 0.5 = half). It changes only vertical spacing, never order.
 - `thumb`: relative path. **Optional.** If absent, or if the file fails to load, the tile renders as the text tile described in 3.1 — never as a broken image.
 
 ### `data/entries/<slug>.json`
-Everything shown inside the project view.
+Everything shown inside the open strip.
 
 ```json
 {
@@ -129,13 +157,12 @@ Everything shown inside the project view.
   "subtitle": "One line, sixty characters at most",
   "year": "2019",
   "role": "Design and drawings",
+  "images": [
+    { "src": "assets/img/full/kitchen-extension-01.webp", "caption": "Rear elevation" },
+    { "src": "assets/img/full/kitchen-extension-02.webp", "caption": "Plan" }
+  ],
   "body": [
     { "type": "text", "value": "A paragraph of description." },
-    { "type": "image", "src": "assets/img/full/kitchen-extension-01.webp", "caption": "Rear elevation" },
-    { "type": "imagePair", "images": [
-      { "src": "assets/img/full/kitchen-extension-02.webp", "caption": "Plan" },
-      { "src": "assets/img/full/kitchen-extension-03.webp", "caption": "Section" }
-    ]},
     { "type": "quote", "value": "…", "attribution": "…" }
   ],
   "links": [
@@ -145,19 +172,20 @@ Everything shown inside the project view.
 }
 ```
 
-- Block types to support: `text`, `image`, `imagePair`, `quote`. Ignore unknown block types without breaking.
+- `images`: the strip's images, in file order as documented in 3.3 (the renderer applies the numerological sort; listing them in the file in that order is expected but the sort is authoritative). Each has `src` and optional `caption`.
+- `body`: block types to support: `text`, `quote`. (Images no longer live in `body`; they come from `images`.) Unknown block types are skipped silently, not treated as errors.
 - `links` are always external and always open in a new tab.
-- Every field except `slug` and `title` is optional; a missing field must not break the view.
+- Every field except `slug` and `title` is optional; a missing field must not break the strip.
 
 ---
 
 ## 5. Visual direction
 
-- **White canvas.** Background `#ffffff` throughout. Ink text near-black (`#111111`). One accent colour, applied sparingly if at all — not chosen yet; leave the accent as a single CSS custom property at the top of `style.css` so the owner can set it in one place. Until then, use the ink colour for links and focus states.
-- Type: one geometric or grotesque sans-serif, self-hosted or a system stack (`Helvetica Neue`, `Arial`, `system-ui`). No web-font CDN. Five sizes at most, defined as custom properties at the top of the stylesheet, and stick to them.
-- Grid: a consistent module. Tiles share one width; captions align to the tile's left edge. Consistent vertical rhythm between entries.
-- Timeline: the spine is the only structural line. Ticks are hairlines. No boxes, borders around tiles, cards, shadows or rounded corners. An image may bleed to its container edge; nothing is framed.
-- Motion: minimal. The project view opens with a short fade (opacity only, or opacity plus a few pixels of rise) under 250 ms, ease-out; the same on close. Everything else, including tile focus, is either instant or under 150 ms. All of it disabled under `prefers-reduced-motion: reduce`.
+- **White canvas.** Background `--paper` throughout; ink text `--ink`; spine, ticks and strip rules `--spine`. One accent colour, applied sparingly if at all — not chosen yet; `--accent` is reserved in `TOKENS.md` and currently falls back to `--ink`. When the owner chooses a colour, it is set in that one place.
+- Type: one geometric or grotesque sans-serif, self-hosted or a system stack. No web-font CDN. **All timeline text is `var(--font-timeline)` at every screen width.** Larger sizes exist only inside an open strip (its title and text column). Define the full scale as custom properties; keep it to five sizes, and stick to them.
+- Grid: a consistent module. All tiles are `var(--thumb-width)` wide; captions align per 3.1 (justified to the spine-facing edge). Consistent vertical rhythm from `--entry-gap`, adjustable per entry by `spaceAfter`. Strip images share one height, `var(--full-height)`, and vary in width by aspect ratio.
+- Timeline: the spine is the only structural line. Ticks are hairlines. No boxes, borders around tiles, cards, shadows or rounded corners. An image may bleed to its container edge; nothing is framed. The open strip may carry hairline rules at its top and bottom edges — the only permitted rules besides the spine.
+- Motion: minimal. The strip opens with a short slide-and-fade (under 250 ms, ease-out); the same on close. Everything else, including tile focus, is either instant or under 150 ms. All of it disabled under `prefers-reduced-motion: reduce`.
 - No parallax, no scroll-jacking, no scroll-triggered reveals, no loading spinners, no gradient fashions, no icon libraries, no stock decorative imagery.
 - Do not copy markup, CSS or assets from `big.dk`. The behaviour is the reference; the code is the owner's.
 
@@ -175,7 +203,8 @@ site/                          ← repository root
 ├── .gitignore
 ├── README.md
 ├── docs/
-│   └── BRIEF.md                 this file
+│   ├── BRIEF.md                 this file
+│   └── TOKENS.md                all spacing, size and colour values
 ├── data/
 │   ├── timeline.json            the ordered index of entries
 │   └── entries/<slug>.json      one file per entry
@@ -184,8 +213,8 @@ site/                          ← repository root
     ├── js/timeline.js
     ├── fonts/                   only if self-hosted
     └── img/
-        ├── thumbs/              tiles, 600 px longest edge
-        ├── full/                project images, 2000 px longest edge
+        ├── thumbs/              tiles
+        ├── full/                strip images
         └── og/                  1200 × 630 link preview
 ```
 
@@ -201,26 +230,28 @@ Rules:
 ## 7. Images
 
 - Every image is `.webp` where possible, with a sensible fallback. Reference files by relative path.
-- Thumbnails: 600 px longest edge, target under 80 KB.
-- Project images: 2000 px longest edge, target under 400 KB.
+- **Thumbnails: width `var(--thumb-width)`** (currently 200 px — see `TOKENS.md`), height free (aspect ratio preserved), target under 40 KB.
+- **Strip images: consistent file height `var(--full-export-height)`** (currently 800 px — see `TOKENS.md`), width free per aspect ratio, target under 120 KB. Uniform file height is what makes the strip's uniform display height sharp; do not ship mixed-height fulls.
 - Every `<img>` needs `width` and `height` attributes so nothing reflows on load, meaningful `alt`, and `loading="lazy"` where it is not on the first screen.
 - No image is committed above 2 MB. The whole published site must stay well under GitHub Pages' 1 GB ceiling.
-- If an image path is missing or fails to load, fail gracefully: the text tile for a thumbnail, an empty caption-only gap for a body image. Never a broken-image icon, never a console error that stops rendering.
-- Preserve aspect ratio. Do not crop a tile to a fixed ratio; the tile's height follows the image.
+- If an image path is missing or fails to load, fail gracefully: the text tile for a thumbnail, an empty caption-only gap for a strip image. Never a broken-image icon, never a console error that stops rendering.
+- Never upscale: a smaller source file is displayed at its natural size, aligned to the tile's spine-facing edge (per 3.1), not stretched and not centred.
 
 ---
 
 ## 8. Accessibility and performance
 
 - Semantic HTML: `nav`, `main`, `article`, headings in order, lists for link lists. Tiles as `button` or `a`; never a clickable `div`.
-- The project view behaves like a modal dialog: `role="dialog"`, `aria-modal="true"`, labelled by its title; focus moves into it on open, is contained while open, and returns to the triggering tile on close. The timeline behind it is inert while open.
+- The strip is a labelled region (`role="region"` with `aria-label` of the project title). Focus moves into it on open and returns to the triggering tile on close; Tab order flows naturally between the strip and the rest of the timeline.
+- The horizontal strip is keyboard-scrollable (arrow keys while focus is inside it) and its content is reachable without a pointer.
 - Visible focus outlines everywhere, dark on white. Never `outline: none` without a replacement.
-- Contrast at least WCAG AA: body text `#111` on white; the spine and ticks are decorative and exempt, but captions and years must pass.
-- Colour is never the only indicator of anything.
+- Contrast at least WCAG AA: body text `--ink` on `--paper`; the spine, ticks and strip rules are decorative and exempt, but captions and years must pass.
+- Colour is never the only indicator of anything — including the work/personal sides, which are spatial (left/right of the spine) as well as labelled by text.
 - No JavaScript errors in any state. No console noise.
 - If the JSON fetches fail, show a clear short message on the page rather than an empty canvas.
 - `prefers-reduced-motion` respected.
-- Performance: first paint should not depend on any image. Total transferred weight for the timeline's first screen under ~500 KB.
+- Performance: first paint should not depend on any image. Total transferred weight for the timeline's first screen under ~300 KB.
+- Touch targets: tiles and the close control must be comfortably tappable (at least ~44 px in their interactive extent, even though the thumbnail is smaller — the tile's button area, not its image, is what counts).
 
 ---
 
@@ -229,7 +260,8 @@ Rules:
 Do not implement any of these unless the owner asks in the same request:
 
 - Filters, search, tag navigation, sorting controls
-- Multicolumn or horizontal timeline layouts
+- Horizontal or multicolumn timeline layouts
+- Separate mobile layouts or breakpoint-driven reorganisation
 - CMS, database, login, comments
 - Contact forms or analytics
 - Custom domain setup
@@ -242,18 +274,22 @@ Do not implement any of these unless the owner asks in the same request:
 
 ## 10. Definition of done for the first build
 
-The first build is finished when, on `http://localhost:8000` **and** on the live GitHub Pages URL:
+The first build is finished when, on `http://localhost:8000` (or the VS Code Live Server URL) **and** on the live GitHub Pages URL:
 
-1. `index.html` is pure white, with a hairline spine down the page, and renders three sample entries on it — two `project` and one `milestone`, one of the three text-only — all driven by JSON, with real image files in the folder.
-2. Entries alternate left and right of the spine on a wide window; below 900 px the spine is a left rail and entries are full-width in one column.
-3. Clicking any tile opens the project view: white, full viewport, its own scroll from top to bottom.
-4. The URL becomes `#/entry/<slug>`, and pasting that URL in a new tab opens the same project.
-5. Closing by the close control, Escape, or Back returns to the timeline at **the exact scroll position it had before opening**, with the tile focused, and the page scrolls again immediately.
-6. Scrolling while the project is open moves only the project's content — never the timeline behind it.
-7. Keyboard-only: Tab reaches every tile, Enter opens, Escape closes, focus returns.
-8. Wheel, trackpad and touch scrolling are native throughout — nothing snaps, smooths or pins.
-9. No hover-only behaviour exists anywhere; every piece of information is reachable by click, tap or keyboard.
-10. No console errors, no network requests to any domain other than the site itself.
+1. `index.html` is pure white, with a hairline spine down the page, and renders three sample entries — one `work` project, one `personal` project, one `milestone` (text-only) — all driven by JSON, with real image files in the folder.
+2. The work tile sits left of the spine with its caption right-aligned beneath it; the personal tile sits right of the spine with its caption left-aligned beneath it. All thumbnails `var(--thumb-width)` wide on a desktop window, heights varying with aspect ratio.
+3. **Measure it: the distance from the spine to each tile's spine-facing edge equals `var(--gutter)` exactly, for both sides, and the tick spans exactly that distance. Verify at a wide window and a narrow one — the distance must not change with viewport width.**
+4. Each caption sits directly beneath its thumbnail, spanning the thumbnail's width, justified to the spine-facing edge, with vertical gaps equal to `--tile-caption-gap` (image→title) and `--tile-caption-leading` (title→year line). A `spaceAfter` multiplier on any entry visibly widens only the gap below that entry, without reordering anything.
+5. Clicking a tile opens its strip on the tile's own side of the spine: the thumbnail is replaced by the first full image at uniform height, further images continue outward at `--strip-gap` spacing, the project's text column follows the first image, and the whole strip pans horizontally with native scrolling.
+6. Strip images are in numerological file-name order (`_2` before `_10`), uniform in display height, captions beneath.
+7. Entries below the open strip are pushed down only while it is open, and return when it closes; the page's scroll position never jumps.
+8. The ✕ at the top right of the page closes the strip; so do clicking empty timeline space, clicking the open tile again, Escape, and Back. Exactly one strip is ever open.
+9. The URL becomes `#/entry/<slug>`, and pasting that URL in a new tab opens the same project with its strip open.
+10. Keyboard-only: Tab reaches every tile and the strip, Enter opens, Escape closes, focus returns; the strip's contents are reachable and scrollable by keyboard.
+11. Wheel, trackpad and touch scrolling are native throughout — nothing snaps, smooths, pins or locks.
+12. No hover-only behaviour exists anywhere; every piece of information is reachable by click, tap or keyboard.
+13. No console errors, no network requests to any domain other than the site itself.
+14. **Grep check: no spacing, size or colour value is hardcoded outside its custom-property definition.** Every measurement traces to a token in `docs/TOKENS.md`.
 
 ---
 
@@ -261,6 +297,8 @@ The first build is finished when, on `http://localhost:8000` **and** on the live
 
 - Keep each change small and reviewable. One feature, one diff.
 - Never restructure files or rewrite files wholesale without being asked. Show the diff.
+- Read `docs/TOKENS.md` alongside this brief at the start of every session; implement its values as custom properties and consume them by reference.
+- When the owner asks to change a spacing, size or colour: change the token's value here and in `style.css`'s single definition. Do not touch structure.
 - When given a new entry to add: create `data/entries/<slug>.json`, add the entry to `data/timeline.json`, and confirm the image files exist before referencing them. Do not edit the code unless a new content type is required.
 - If a requirement in this brief is ambiguous, ask a specific question rather than guessing.
 - If a fix has not worked after two attempts, stop and explain what you tried and what you think is wrong. Do not loop.
