@@ -1,0 +1,15 @@
+{
+  "slug": "parkline",
+  "title": "Parkline",
+  "subtitle": "One line, sixty characters at most",
+  "year": "2025",
+  "role": "Design and drawings",
+  "body": [
+    { "type": "text", "value": "PLACEHOLDER: This is a placeholder paragraph for the Parkline project description. Replace this text with actual content about the project." },
+    { "type": "image", "src": "assets/img/full/parkline_01.webp", "caption": "Project visualization" }
+  ],
+  "links": [
+    { "label": "Project website", "url": "https://example.com" }
+  ],
+  "credits": "Optional line of collaborators"
+}

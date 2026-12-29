@@ -1,0 +1,313 @@
+/* CSS custom properties */
+:root {
+  --font-size-small: 14px;
+  --font-size-base: 16px;
+  --font-size-large: 18px;
+  --font-size-xlarge: 20px;
+  --line-height-base: 1.5;
+  --color-text: #111111;
+  --color-spine: rgba(0, 0, 0, 0.18);
+  --color-bg: #ffffff;
+}
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  scroll-behavior: auto;
+}
+
+/* Timeline container */
+.timeline-container {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+/* Spine */
+.timeline-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-spine);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Entry container */
+.entries-container {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Entry tile */
+.entry-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 40px 0;
+  width: 46%;
+  max-width: 520px;
+}
+
+/* Entry tile - left side */
+.entry-tile.left {
+  left: 0;
+  align-items: flex-start;
+}
+
+/* Entry tile - right side */
+.entry-tile.right {
+  right: 0;
+  align-items: flex-end;
+}
+
+/* Entry tick */
+.entry-tick {
+  position: absolute;
+  top: 0;
+  width: 24px;
+  height: 1px;
+  background-color: var(--color-spine);
+}
+
+/* Entry tick - left side */
+.entry-tile.left .entry-tick {
+  right: 100%;
+  margin-right: 12px;
+}
+
+/* Entry tick - right side */
+.entry-tile.right .entry-tick {
+  left: 100%;
+  margin-left: 12px;
+}
+
+/* Tile image */
+.entry-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 8px;
+  loading: lazy;
+}
+
+/* Tile text */
+.entry-text {
+  text-align: center;
+  width: 100%;
+}
+
+/* Entry title */
+.entry-title {
+  font-size: var(--font-size-large);
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+/* Entry year */
+.entry-year {
+  font-size: var(--font-size-small);
+  margin: 0;
+  color: var(--color-text);
+}
+
+/* Project view */
+.project-view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--color-bg);
+  z-index: 1000;
+  overflow: hidden;
+  display: none;
+}
+
+.project-view.open {
+  display: block;
+}
+
+/* Project view content */
+.project-content {
+  padding: 40px;
+  overflow-y: auto;
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Project view header */
+.project-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  padding: 20px;
+}
+
+/* Project view close button */
+.close-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Project view title */
+.project-title {
+  font-size: var(--font-size-xlarge);
+  font-weight: 600;
+  margin: 0 0 10px 0;
+}
+
+/* Project view subtitle */
+.project-subtitle {
+  font-size: var(--font-size-base);
+  margin: 0 0 20px 0;
+}
+
+/* Project view role */
+.project-role {
+  font-size: var(--font-size-small);
+  margin: 0 0 20px 0;
+}
+
+/* Project view body */
+.project-body {
+  margin-bottom: 30px;
+}
+
+/* Project body block */
+.body-block {
+  margin-bottom: 20px;
+}
+
+/* Project text */
+.project-text {
+  margin: 0 0 15px 0;
+}
+
+/* Project image */
+.project-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+  loading: lazy;
+}
+
+/* Project image caption */
+.project-image-caption {
+  font-size: var(--font-size-small);
+  text-align: center;
+  margin: 0;
+}
+
+/* Project image pair */
+.image-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.image-pair img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Project quote */
+.project-quote {
+  font-style: italic;
+  margin: 0 0 15px 0;
+  padding: 0 20px;
+}
+
+.project-quote::before {
+  content: """;
+}
+
+.project-quote::after {
+  content: """;
+}
+
+.project-attribution {
+  font-size: var(--font-size-small);
+  text-align: right;
+  margin: 0;
+}
+
+/* Project links */
+.project-links {
+  margin: 20px 0;
+}
+
+.project-links a {
+  display: block;
+  margin-bottom: 10px;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+/* Project credits */
+.project-credits {
+  font-size: var(--font-size-small);
+  margin-top: 30px;
+}
+
+/* Mobile styles */
+@media (max-width: 899px) {
+  .timeline-spine {
+    left: 24px;
+    transform: none;
+  }
+  
+  .entry-tile {
+    width: calc(100% - 24px);
+    margin: 20px 0;
+    position: relative;
+  }
+  
+  .entry-tile.left,
+  .entry-tile.right {
+    left: 24px;
+    align-items: flex-start;
+  }
+  
+  .entry-tile.left .entry-tick,
+  .entry-tile.right .entry-tick {
+    position: absolute;
+    top: 0;
+    left: -24px;
+    right: auto;
+    width: 24px;
+    height: 1px;
+    margin: 0;
+  }
+  
+  .project-content {
+    padding: 20px;
+  }
+}

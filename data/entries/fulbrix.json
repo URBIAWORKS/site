@@ -1,0 +1,15 @@
+{
+  "slug": "fulbrix",
+  "title": "Fulbrix",
+  "subtitle": "One line, sixty characters at most",
+  "year": "2024",
+  "role": "Design and drawings",
+  "body": [
+    { "type": "text", "value": "PLACEHOLDER: This is a placeholder paragraph for the Fulbrix project description. Replace this text with actual content about the project." },
+    { "type": "image", "src": "assets/img/full/fulbrix_01.webp", "caption": "Project visualization" }
+  ],
+  "links": [
+    { "label": "Project website", "url": "https://example.com" }
+  ],
+  "credits": "Optional line of collaborators"
+}
