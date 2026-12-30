@@ -46,6 +46,8 @@ This section is the part most likely to be got wrong. It is one page, one scroll
 - On load: the timeline, fully rendered from `data/timeline.json`.
 - The page is **pure white**, edge to edge, all the way down. No header bar, no footer bar, no coloured bands, no background image, no grain or gradient. At most a small fixed wordmark and a fixed "about/contact" text link in a corner.
 - A **single thin hairline runs vertically down the exact centre of the page**, from the top edge of the document to the bottom edge, at every screen width. It is the spine — the owner's life line. Its colour is `--spine`; it is the only continuous rule on the page.
+- Additional vertical lines, located 6px away from the main centerline, are added parrallel to the vertical centerline to identify a duration of a project. This is called the timeline "second layer". The line length shall correspond to the duration of the project taken from the 'timeline.json' file. 
+- A third line, the "third layer" of project duration can be positioned another 6px away from the second layer. The line length shall correspond to the duration of the project taken from the 'timeline.json' file.
 
 #### Tile placement
 
@@ -89,7 +91,7 @@ This section is the part most likely to be got wrong. It is one page, one scroll
 - **A click or tap on a tile** opens the project's strip. Tiles are real `button` (or `a`) elements, focusable and activatable by Enter/Space.
 - Opening sets the URL hash to `index.html#/entry/<slug>`. Loading that URL directly opens the timeline with that strip already open.
 - **The strip is the expanded version of the tile, in the tile's own row, flowing away from the spine on the tile's own side:**
-  - It starts at the tile's anchor position (the same edge, at the same distance `var(--gutter)` from the spine) and extends **outward** — leftward for `work`, rightward for `personal` — across the timeline's other half and, if the content is long enough, to the window edge.
+  - It starts at the tile's anchor position (directly centered over the thumbnail) and extends **outward** — leftward for `work`, rightward for `personal` — across the timeline's other half and, if the content is long enough, to the window edge.
   - While the strip is open, the tile's thumbnail is visually replaced by the strip's first image, displayed at `var(--full-height)` tall. The caption stays exactly where it was — beneath, spine-aligned as always.
   - Every image in the strip is displayed at exactly `var(--full-height)` tall; widths follow each image's aspect ratio. The strip is therefore a uniform-height row of images at varying widths.
   - Strip images are ordered **numerologically by their file name** — natural numeric order, so `_2` sorts before `_10`, `_01` before `_1`, treating digit runs as numbers rather than characters. The first image is the one whose number is lowest; make it deterministic and document the rule in the code.
@@ -97,7 +99,7 @@ This section is the part most likely to be got wrong. It is one page, one scroll
   - **After the first image comes the project's text** — its body text blocks from `data/entries/<slug>.json`, rendered as a text column of width `var(--strip-text-width)`, in the same flow as the images. Further images continue after the text. Captions sit beneath their images in timeline type.
   - Quotes and link lists render in the strip's text flow after the text column.
 - **Horizontal scrolling:** the strip is a native horizontal scroll region (`overflow-x: auto`, scrollbar thin and unobtrusive). Trackpad swipe, shift+wheel, touch drag and scrollbar all pan it. A plain vertical wheel gesture over the strip keeps scrolling the page vertically — no wheel-to-horizontal conversion, no snapping.
-- **The strip overlays nothing.** It lives inside its entry's row: the entries below it shift down by the strip's height while it is open, and return when it closes. (The owner's scroll position never jumps when opening or closing; the document simply gets taller under the open strip.)
+- **The strip may overlay other timeline elements.** It lives inside its entry's row: the entries above and below it do not shift while it is open. (The owner's scroll position never jumps when opening or closing.)
 - **The timeline keeps scrolling and working while a strip is open.** Other tiles stay clickable: clicking another tile closes this strip and opens that one. The strip is **non-modal** — no backdrop, nothing blocked.
 
 #### One strip at a time, and closing

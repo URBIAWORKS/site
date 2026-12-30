@@ -1,28 +1,244 @@
 [
   {
-    "slug": "fulbrix",
-    "title": "Fulbrix",
-    "year": "2024",
-    "sortDate": "2024-01-01",
+    "slug": "cod",
+    "title": "College of Dupage - Adjunct Professor of Architecture",
+    "year": "Spring 2027",
+    "sortDate": "2027-01-25",
+    "kind": "employment",
+    "side": "personal"
+  },
+  {
+    "slug": "playground",
+    "title": "Backyard Playground",
+    "year": "2026",
+    "sortDate": "2026-06-01",
     "kind": "project",
-    "thumb": "assets/img/thumbs/fulbrix_01.webp",
+    "side": "personal"
+  },
+  {
+    "slug": "dingly",
+    "title": "Dingly App",
+    "year": "2025",
+    "sortDate": "2025-10-01",
+    "kind": "project",
+    "side": "personal"
+  },
+  {
+    "slug": "areapp",
+    "title": "ARE 5.0 Study App",
+    "year": "2025",
+    "sortDate": "2025-01-01",
+    "kind": "project",
+    "thumb": "assets/img/thumbs/are_01.webp",
+    "side": "personal"
+  },
+  {
+    "slug": "1200",
+    "title": "1200 W Carroll",
+    "year": "2024-2026",
+    "sortDate": "2024-06-01",
+    "kind": "project",
     "side": "work"
   },
   {
+    "slug": "trmc",
+    "title": "TR Management + Consulting (TRMC)",
+    "year": "2024 - present",
+    "sortDate": "2024-02-23",
+    "kind": "employment",
+    "side": "work",
+    "openable": false
+  },
+  {
+    "slug": "ah",
+    "title": "Arbor House",
+    "year": "2023-2026",
+    "sortDate": "2023-01-01",
+    "kind": "project",
+    "thumb": "assets/img/thumbs/ah_01.webp",
+    "side": "work"
+  },
+  {
+    "slug": "elmwood",
+    "title": "Home Renovation",
+    "year": "2021",
+    "sortDate": "2021-06-01",
+    "kind": "project",
+    "side": "personal"
+  },
+  {
+    "slug": "fulbrix",
+    "title": "Fulbrix",
+    "year": "2020-2023",
+    "sortDate": "2022-01-01",
+    "kind": "project",
+    "thumb": "assets/img/thumbs/fulbrix_01.webp",
+    "side": "work"
+  }, 
+  {
     "slug": "parkline",
-    "title": "Parkline",
-    "year": "2025",
-    "sortDate": "2025-01-01",
+    "title": "Parkline Chicago",
+    "year": "2019 - 2021",
+    "sortDate": "2020-01-01",
     "kind": "project",
     "thumb": "assets/img/thumbs/parkline_01.webp",
     "side": "work"
   },
   {
-    "slug": "architect license",
+    "slug": "tra",
+    "title": "Thomas Roszak Architecture (TRA)",
+    "year": "2019 - present",
+    "sortDate": "2019-02-01",
+    "kind": "employment",
+    "side": "work",
+    "openable": false
+  },
+  {
+    "slug": "tribune",
+    "title": "Tribune Tower Redevelopment",
+    "year": "2016 - 2019",
+    "sortDate": "2016-02-01",
+    "kind": "project",
+    "side": "work"
+  },
+  {
+    "slug": "butler",
+    "title": "Butler University Irvington House",
+    "year": "2015 - 2016",
+    "sortDate": "2015-10-01",
+    "kind": "project",
+    "side": "work"
+  },
+  {
+    "slug": "scb",
+    "title": "Solomon Cordwell Buenz (SCB)",
+    "year": "2015 - 2019",
+    "sortDate": "2015-09-01",
+    "kind": "milestone",
+    "side": "employment",
+   "openable": false
+  },
+  {
+    "slug": "architectlicense",
     "title": "Architect License - IL",
     "year": "2015",
     "sortDate": "2015-08-28",
     "kind": "milestone",
+    "side": "personal",
+   "openable": false
+  },
+  {
+    "slug": "kanecounty",
+    "title": "Kane County Building Assessments",
+    "year": "2014 - 2015",
+    "sortDate": "2014-08-28",
+    "kind": "project",
+    "side": "work"
+  },
+  {
+    "slug": "ford",
+    "title": "Hennessy's Riverview Ford",
+    "year": "2013 - 2014",
+    "sortDate": "2013-08-28",
+    "kind": "project",
+    "side": "work"
+  },
+  {
+    "slug": "foxpaws",
+    "title": "Fox Paws - Music",
+    "year": "2011 - 2013",
+    "sortDate": "2011-09-01",
+    "kind": "project",
+    "thumb": "assets/img/thumbs/foxpaws_01.webp",
     "side": "personal"
+  },
+  {
+    "slug": "apl",
+    "title": "Aurora Public Library",
+    "year": "2011 - 2013",
+    "sortDate": "2011-08-28",
+    "kind": "project",
+    "side": "work"
+  },
+  {
+    "slug": "cordoganclark",
+    "title": "Cordogan Clark & Associates (CCA)",
+    "year": "2010 - 2015",
+    "sortDate": "2010-08-28",
+    "kind": "employment",
+    "side": "work",
+   "openable": false
+  },
+  {
+    "slug": "sgw",
+    "title": "Sullivan Goulette & Wilson (SGW) - Intern",
+    "year": "2008 - 2009",
+    "sortDate": "2008-09-01",
+    "kind": "employment",
+    "side": "work",
+   "openable": false
+  },
+  {
+    "slug": "aquaponics",
+    "title": "IIT Projects - Aquaponics",
+    "year": "2008 - 2010",
+    "sortDate": "2008-08-01",
+    "kind": "project",
+    "thumb": "assets/img/thumbs/aquaponics_01.webp",
+    "side": "personal"
+  },
+  {
+    "slug": "jesse",
+    "title": "Jesse McGrath Architects - Summer Intern",
+    "year": "2008",
+    "sortDate": "2008-06-01",
+    "kind": "employment",
+    "side": "work",
+   "openable": false
+  },
+  {
+    "slug": "bol",
+    "title": "Balsamo, Olson & Lewis (BOL) - Summer Intern",
+    "year": "2006 & 2007",
+    "sortDate": "2006-06-01",
+    "kind": "employment",
+    "side": "work",
+   "openable": false
+  },
+  {
+    "slug": "iit",
+    "title": "Illinois Institute of Technology - Bachelor of Architecture",
+    "year": "2005 - 2010",
+    "sortDate": "2005-08-28",
+    "kind": "school",
+    "side": "personal",
+   "openable": false
+  },
+  {
+    "slug": "house",
+    "title": "High School Architecture Class - Design Competition Winner",
+    "year": "2004 (designed) - 2005 (built)",
+    "sortDate": "2004-08-28",
+    "kind": "project",
+    "thumb": "assets/img/thumbs/house_01.webp",
+    "side": "personal",
+   "openable": false
+  },
+  {
+    "slug": "caulkin",
+    "title": "Caulkin - Music",
+    "year": "2004 - 2015",
+    "sortDate": "2004-09-01",
+    "kind": "project",
+    "side": "personal"
+  },
+  {
+    "slug": "stc",
+    "title": "Saint Charles East High School",
+    "year": "2001 - 2005",
+    "sortDate": "2001-08-28",
+    "kind": "school",
+    "side": "personal",
+   "openable": false
   }
 ]

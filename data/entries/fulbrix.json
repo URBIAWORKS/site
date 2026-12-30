@@ -2,15 +2,28 @@
   "slug": "fulbrix",
   "title": "Fulbrix",
   "subtitle": "One line, sixty characters at most",
-  "year": "2024",
+  "year": "2020 - 2023",
   "role": "Project Architect",
   "tags": ["work"],
+   "images": [
+    { "src": "assets/img/full/fulbrix_01.webp", "caption": "Project visualization" },
+    { "src": "assets/img/full/fulbrix_02.webp"},
+    { "src": "assets/img/full/fulbrix_03.webp"},
+    { "src": "assets/img/full/fulbrix_04.webp"},
+    { "src": "assets/img/full/fulbrix_05.webp"},
+    { "src": "assets/img/full/fulbrix_06.webp"},
+    { "src": "assets/img/full/fulbrix_07.webp"},
+    { "src": "assets/img/full/fulbrix_08.webp"},
+    { "src": "assets/img/full/fulbrix_09.webp"},
+    { "src": "assets/img/full/fulbrix_10.webp"}
+  ],
   "body": [
-    { "type": "text", "value": "PLACEHOLDER: This is a placeholder paragraph for the Fulbrix project description. Replace this text with actual content about the project." },
+    { "type": "text", 
+    "value": "160 N Elizabeth St., Chicagol, IL. New 27-story apartment tower in Chicago's Fulton Market, at Randolph and Elizabeth. 430,000 SF, 365 apartrments with 20% affordable. Green Globes certification: 2 Globes." },
     { "type": "image", "src": "assets/img/full/fulbrix_01.webp", "caption": "Project visualization" }
   ],
   "links": [
-    { "label": "Project website", "url": "https://example.com" }
+    { "label": "Project website", "url": "https://www.roszak.com/#/fulbrix-160-n-elizabeth/" }
   ],
   "credits": "Optional line of collaborators"
 }

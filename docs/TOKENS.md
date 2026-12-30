@@ -12,7 +12,7 @@ These are current values, chosen to start with. They are not permanent — the o
 
 | Token | Value | Used for |
 |---|---|---|
-| `--gutter` | `12px` | Horizontal distance between the spine and the nearest edge of any tile, on both sides. Also the length of the tick joining a tile to the spine (tick = `var(--gutter)`, `1px` thick). |
+| `--gutter` | `18px` | Horizontal distance between the spine and the nearest edge of any tile, on both sides. Also the length of the tick joining a tile to the spine (tick = `var(--gutter)`, `1px` thick). |
 | `--tile-caption-gap` | `10px` | Vertical space between the bottom of a tile's thumbnail and the top of its text block (title line). |
 | `--tile-caption-leading` | `4px` | Vertical space between the two lines of a tile's text block (between title line and year/label line). |
 | `--entry-gap` | `72px` | Standard vertical spacing between one entry and the next on the timeline. May be multiplied per entry via the optional `spaceAfter` field in `data/timeline.json` (e.g. `spaceAfter: 2` → 144 px after that entry). Never changes ordering. |

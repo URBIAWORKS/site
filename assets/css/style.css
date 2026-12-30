@@ -20,10 +20,13 @@
   --tile-caption-leading: 4px;       /* title line → year line */
   --entry-gap: 72px;                 /* standard vertical rhythm */
   --strip-gap: 24px;                 /* between images in an open strip */
+  --strip-pan-pad: 50vw;             /* blank scroll headroom at the outer end
+                                        of a rail, so the first image can be
+                                        scrolled to the thumbnail's centre */
 
   /* Sizes */
   --thumb-width: 200px;
-  --full-height: 400px;              /* uniform strip image display height */
+  --full-height: 500px;              /* uniform strip image display height */
   --strip-text-width: 320px;
   --strip-close-inset: 16px;         /* ✕ offset from page corner */
   --tap-target: 44px;                /* min touch extent for the ✕ */
@@ -40,6 +43,10 @@
 /* ---- Base ---------------------------------------------------------------- */
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { overflow-x: hidden; }   /* the strip is the only horizontal
+                                        scroller; the page itself never scrolls
+                                        sideways */
 
 body {
   font-family: var(--font-sans);
@@ -79,7 +86,7 @@ body {
    geometry — nothing computes it. */
 
 .timeline-entry {
-  position: relative;                 /* anchor for the tick */
+  position: relative;                 /* anchor for the tick AND the strip */
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: calc(var(--gutter) * 2);
@@ -88,7 +95,9 @@ body {
   margin-bottom: calc(var(--entry-gap) * var(--space-after, 1));
 }
 
-/* Tick: hairline from spine to tile edge, exactly the gutter long */
+/* Tick: hairline from spine to tile edge, exactly the gutter long.
+   TEMPORARILY HIDDEN — reintroduced later. Uncomment all three rules. */
+/*
 .timeline-entry::after {
   content: "";
   position: absolute;
@@ -99,12 +108,13 @@ body {
 }
 
 .timeline-entry[data-side="work"]::after {
-  right: 50%;                         /* spans 50%−gutter … 50% */
+  right: 50%;
 }
 
 .timeline-entry[data-side="personal"]::after {
   left: 50%;
 }
+*/
 
 /* ---- Tile ----------------------------------------------------------------
    The tile is a DIRECT child of the entry grid. Explicit placement —
@@ -157,10 +167,6 @@ body {
   text-align: left;
 }
 
-.tile.personal .tile-caption {
-  text-align: left;
-}
-
 .tile-title {
   display: block;
   font-size: var(--font-timeline);
@@ -187,28 +193,47 @@ body {
 .timeline-entry.is-open .tile-thumb { visibility: hidden; }
 
 /* ---- The open strip ------------------------------------------------------
-   Lives INSIDE its entry's row: the tile's own column, row 2. Entries
-   below shift down while it is open and return on close. It overlays
-   nothing and blocks nothing. Native horizontal scrolling. */
+   Out of flow: it overlays the timeline and never changes any row's
+   height. It spans the FULL page width — the whole white canvas is the
+   panning window, and content is clipped only at the page's own edges.
+   Vertically it is centred on the tile's centreline (--strip-top, set by
+   the JS). Horizontally the JS brings the first image over the thumbnail
+   with a scroll offset, not a transform. */
 
 .strip {
-  grid-row: 2;
+  position: absolute;
+  top: var(--strip-top, 0px);         /* centreline offset, set by JS per entry */
+  transform: translateY(-50%);        /* box centred on that line */
+  left: 0;
+  right: 0;                           /* full-width overlay, both sides */
+  z-index: 5;                         /* paints above later entries + spine */
   overflow-x: auto;
   overscroll-behavior-x: contain;
+  scrollbar-width: none;              /* no scrollbar: the timeline's white
+                                         canvas reads as infinite space */
   padding-bottom: var(--tile-caption-gap);
 }
 
-.timeline-entry[data-side="work"] .strip     { grid-column: 1; }
-.timeline-entry[data-side="personal"] .strip { grid-column: 2; }
+.strip::-webkit-scrollbar { display: none; }   /* Chromium/Safari */
+
+/* Work side: the SCROLLER runs right-to-left, so its rest position shows
+   the rail's right end — the first image, at the spine-facing edge. */
+.timeline-entry[data-side="work"] .strip { direction: rtl; }
 
 /* Uniform-height image rail. DOM order is side-dependent (see JS contract):
-   the FIRST image must sit at the spine-facing edge of the column. */
+   the FIRST image must sit at the spine-facing edge of the rail. */
 .strip-rail {
   display: flex;
   align-items: flex-start;
   gap: var(--strip-gap);
-  width: max-content;                 /* rail may exceed the column; scrolls */
+  width: max-content;                 /* rail may exceed the window; scrolls */
 }
+
+/* Blank scroll headroom at the rail's OUTER end (away from the spine):
+   without it an edge image could never be scrolled to the thumbnail's
+   centre. The blank white reads as the canvas continuing. */
+.timeline-entry[data-side="work"] .strip-rail     { padding-inline-end: var(--strip-pan-pad); }
+.timeline-entry[data-side="personal"] .strip-rail { padding-inline-start: var(--strip-pan-pad); }
 
 .strip-rail img {
   display: block;
@@ -216,6 +241,10 @@ body {
   width: auto;
   flex: none;
 }
+
+/* Text and captions read normally inside the RTL work-side scroller. */
+.timeline-entry[data-side="work"] .strip-figure,
+.timeline-entry[data-side="work"] .strip-text { direction: ltr; }
 
 .strip-figure { flex: none; }
 
@@ -269,7 +298,9 @@ body.has-open-strip .strip-close { display: flex; }
   font-size: var(--font-timeline);
 }
 
-/* ---- Motion: the only animation on the site ------------------------------ */
+/* ---- Motion: the only animation on the site ------------------------------
+   Animates `translate`, NOT `transform` — transform carries the
+   centring translateY(-50%) and must never be overwritten. */
 
 .strip,
 .timeline-entry.is-open .strip {
@@ -277,8 +308,8 @@ body.has-open-strip .strip-close { display: flex; }
 }
 
 @keyframes strip-in {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: none; }
+  from { opacity: 0; translate: 0 4px; }
+  to   { opacity: 1; translate: 0 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -106,6 +106,13 @@
     where.appendChild(div);
   }
 
+  /* A tile is interactive (opens a strip) when it has a thumbnail, or when
+     its timeline.json entry sets "openable": true. Text-only tiles default
+     to inert. */
+  function isInteractive(entry) {
+    return !!entry.thumb || entry.openable === true;
+  }
+
   /* ---- timeline rendering -------------------------------------------------
      Markup contract per entry (CSS depends on every class here):
 
@@ -122,13 +129,19 @@
            <span class="tile-year">YYYY</span>
          </span>
 
-         WITHOUT a thumbnail — the caption IS the button:
+         TEXT-ONLY, "openable": true — the caption IS the button:
          <button class="tile-button" data-slug aria-expanded="false">
            <span class="tile-caption">
              <span class="tile-title">…</span>
              <span class="tile-year">YYYY</span>
            </span>
          </button>
+
+         TEXT-ONLY, not openable — plain text, no button at all:
+         <span class="tile-caption">
+           <span class="tile-title">…</span>
+           <span class="tile-year">YYYY</span>
+         </span>
 
        </div>
        <div class="strip">…</div>              (only while open)
@@ -158,20 +171,25 @@
     var tile = document.createElement('div');
     tile.className = 'tile ' + side + (entry.thumb ? '' : ' tile-text-only');
 
-    var button = document.createElement('button');
-    button.className = 'tile-button';
-    button.type = 'button';
-    button.dataset.slug = entry.slug;
-    button.setAttribute('aria-expanded', 'false');
-    button.setAttribute('aria-controls', 'strip-' + entry.slug);
-    button.setAttribute('aria-label', entry.title + (entry.year ? ', ' + entry.year : ''));
-    button.addEventListener('click', function () {
-      if (openSlug === entry.slug) {
-        closeStrip(true);
-      } else {
-        openStrip(entry, button);
-      }
-    });
+    /* Only interactive entries get a button: any entry with a thumbnail,
+       or a text-only entry whose JSON sets "openable": true. */
+    var button = null;
+    if (isInteractive(entry)) {
+      button = document.createElement('button');
+      button.className = 'tile-button';
+      button.type = 'button';
+      button.dataset.slug = entry.slug;
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', 'strip-' + entry.slug);
+      button.setAttribute('aria-label', entry.title + (entry.year ? ', ' + entry.year : ''));
+      button.addEventListener('click', function () {
+        if (openSlug === entry.slug) {
+          closeStrip(true);
+        } else {
+          openStrip(entry, button);
+        }
+      });
+    }
 
     var caption = document.createElement('span');
     caption.className = 'tile-caption';
@@ -202,10 +220,13 @@
       button.appendChild(img);
       tile.appendChild(button);
       tile.appendChild(caption);
-    } else {
-      /* Text-only tile: the caption IS the button. */
+    } else if (button) {
+      /* Text-only but openable: the caption IS the button. */
       button.appendChild(caption);
       tile.appendChild(button);
+    } else {
+      /* Text-only, inert: plain text. No button, no focus, no click. */
+      tile.appendChild(caption);
     }
 
     row.appendChild(tile);
@@ -213,8 +234,8 @@
   }
 
   /* ---- the strip -----------------------------------------------------------
-     Appended INSIDE its entry row (grid row 2, tile's own column), so
-     entries below shift down while open and return on close. DOM order:
+     Appended INSIDE its entry row, positioned by CSS out of flow so entries
+     above and below do not shift while it is open (brief §3). DOM order:
      first image -> text column -> remaining images. On the work side the
      CSS flips the scroller's direction, anchoring the first image at the
      spine with overflow running leftward — identical DOM, both sides. */
@@ -255,31 +276,123 @@
     var images = (data.images || []).slice()
       .sort(function (a, b) { return naturalCompare(a.src, b.src); });
 
-    /* first image */
+    /* first image — kept as a handle so it can be centred on the thumb */
+    var firstFig = null;
     if (images.length > 0) {
-      rail.appendChild(stripFigure(images[0], false));
+      firstFig = stripFigure(images[0], false);
+      rail.appendChild(firstFig);
     }
 
     /* text column after the first image */
     rail.appendChild(stripText(data));
 
-    /* remaining images after the text */
+    /* remaining images after the text — all loaded eagerly, and collected
+       so the centring can re-run as each one decodes. */
+    var laterFigs = [];
     for (var i = 1; i < images.length; i++) {
-      rail.appendChild(stripFigure(images[i], true));
+      var fig = stripFigure(images[i], false);
+      laterFigs.push(fig);
+      rail.appendChild(fig);
     }
 
     strip.appendChild(rail);
     finishOpen(row, strip, tileButton);
+
+    /* Centre the first image on the thumbnail, both axes. The rail's width
+       is only final once every image has DECODED — an image still loading
+       has zero width, which skews both the measurement and the reachable
+       scroll range — so re-centre as each image arrives. Each pass
+       measures the current error exactly and corrects it; the last pass,
+       with all widths final, is the definitive one. 'error' counts too,
+       so one missing file can't hold the process open. Vertical centring
+       is already handled by --strip-top in finishOpen. */
+    if (firstFig) {
+      var firstImg = firstFig.querySelector('img');
+      var anchor = tileButton || row.querySelector('.tile');
+
+      var pending = 1 + laterFigs.length;
+      var settle = function () {
+        pending--;
+        centreFirstImage(row, firstImg, anchor);
+      };
+      var watch = function (img) {
+        if (img.complete && img.naturalWidth > 0) {
+          settle();
+        } else {
+          img.addEventListener('load', settle);
+          img.addEventListener('error', settle);
+        }
+      };
+      watch(firstImg);
+      laterFigs.forEach(function (fig) { watch(fig.querySelector('img')); });
+    }
   }
 
   function finishOpen(row, strip, tileButton) {
+    /* Anchor the strip on the tile's horizontal centreline: the tile's
+       centre offset from the entry's top, stored for CSS in --strip-top. */
+    var anchor = tileButton || row.querySelector('.tile');
+    var anchorRect = anchor.getBoundingClientRect();
+    var rowRect = row.getBoundingClientRect();
+    row.style.setProperty('--strip-top',
+      (anchorRect.top + anchorRect.height / 2 - rowRect.top) + 'px');
+
     row.appendChild(strip);
+    bindWheelScroll(strip);
     row.classList.add('is-open');
     document.body.classList.add('has-open-strip');
-    tileButton.setAttribute('aria-expanded', 'true');
+    if (tileButton) tileButton.setAttribute('aria-expanded', 'true');
     openSlug = row.dataset.slug;
     setLocationHash('#/entry/' + openSlug);
     strip.focus({ preventScroll: true });
+  }
+
+  /* Bring the first image over the anchor (thumbnail) with a SCROLL offset.
+     The scroll↔movement relationship is calibrated empirically (nudge and
+     measure) instead of assuming a scrollLeft sign convention, which
+     browsers disagree on for RTL scrollers. */
+  function centreFirstImage(row, img, anchor) {
+    var strip = row.querySelector('.strip');
+    if (!strip) return;
+
+    var centreOf = function (el) {
+      var r = el.getBoundingClientRect();
+      return r.left + r.width / 2;
+    };
+    var delta = centreOf(anchor) - centreOf(img);  // where the image must move
+    if (!delta) return;
+
+    var probe = 40;
+    var before = centreOf(img);
+    strip.scrollLeft += probe;
+    var perUnit = (centreOf(img) - before) / probe;   /* ≈ −1 LTR, +1 RTL */
+    if (!perUnit) return;
+    strip.scrollLeft += (delta / perUnit) - probe;    /* browser clamps to range */
+  }
+
+  /* Vertical mouse wheel over the strip scrolls it horizontally, away from
+     the spine. Horizontal trackpad deltas and touch panning are already
+     native. At either end of the rail the wheel is released so the page
+     itself keeps scrolling. */
+  function bindWheelScroll(strip) {
+    var railEl = strip.querySelector('.strip-rail');
+    var rtl = !!railEl && getComputedStyle(railEl).direction === 'rtl';
+    strip.addEventListener('wheel', function (e) {
+      if (e.deltaX !== 0 || e.deltaY === 0) return;  // native handles sideways input
+      var max = strip.scrollWidth - strip.clientWidth;
+      if (max <= 0) return;                          // rail fits: page scrolls
+      var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;  // lines → px
+      var lo = rtl ? -max : 0;
+      var hi = rtl ? 0 : max;
+      var target = strip.scrollLeft + (rtl ? -dy : dy);
+      if (target <= lo || target >= hi) {
+        var atEdge = rtl ? (target >= 0 || target <= -max)
+                         : (target <= 0 || target >= max);
+        if (atEdge) return;                          // nothing left: page scrolls
+      }
+      e.preventDefault();
+      strip.scrollLeft = Math.min(hi, Math.max(lo, target));
+    }, { passive: false });
   }
 
   function stripFigure(imageDef, lazy) {
@@ -432,7 +545,7 @@
 
     if (slug) {
       var entry = entries.find(function (e) { return e.slug === slug; });
-      if (!entry) return;                       // unknown slug fails quietly
+      if (!entry || !isInteractive(entry)) return;  // unknown or inert entry fails quietly
       openStrip(entry, rowButtonFor(slug));
     } else if (openSlug) {
       closeStrip(false);                        // Back button → close, no hash rewrite
