@@ -2,21 +2,77 @@
   "slug": "fulbrix",
   "title": "Fulbrix",
   "address": "160 N Elizabeth St. Chicago, IL",
-  "details": ["Project Architect"],
-  "description": "New 27-story apartment tower in Chicago's Fulton Market, at Randolph and Elizabeth. 430,000 SF, 365 apartrments with 20% affordable. Green Globes certification: 2 Globes.",
-   "images": [
-    { "src": "assets/img/full/fulbrix_01.webp", "caption": "View looking northwest" },
-    { "src": "assets/img/full/fulbrix_02.webp", "caption": "Residential entry and canopy" },
-    { "src": "assets/img/full/fulbrix_03.webp", "caption": "Residential lobby" },
-    { "src": "assets/img/full/fulbrix_04.webp", "caption": "View looking east towards city" },
-    { "src": "assets/img/full/fulbrix_05.webp", "caption": "Level 4 amenity pool deck" },
-    { "src": "assets/img/full/fulbrix_06.webp", "caption": "Level 27 amenity deck" },
-    { "src": "assets/img/full/fulbrix_07.webp", "caption": "Typical apartment interior" },
-    { "src": "assets/img/full/fulbrix_08.webp", "caption": "Typical apartment bedroom" },
-    { "src": "assets/img/full/fulbrix_09.webp", "caption": "Typical corner apartment interior" },
-    { "src": "assets/img/full/fulbrix_10.webp", "caption": "Typical apartment bedroom" }
+  "fields": [
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "Client", "text": "TRMC (affiliate to TRA)"},
+    {"label": "General Contractor", "text": "Clark Construction"},
+    {"label": "My Role", "text": "Project Architect"},
+    {"text": "New 27-story apartment tower in Chicago's Fulton Market, at Randolph and Elizabeth. 430,000 SF, 365 apartments with 20% affordable."
+    },
+    {"label": "Sustainability", "text": "Green Globes - 2 Globes"}
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/fulbrix_01.webp",
+      "caption": "View looking northwest"
+    },
+    {
+      "src": "assets/img/full/fulbrixdetail_03.webp",
+      "caption": "Facade articulation sketches"
+    },
+    {
+      "src": "assets/img/full/fulbrix_02.webp",
+      "caption": "Residential entry and canopy"
+    },
+    {
+      "src": "assets/img/full/fulbrix_03.webp",
+      "caption": "Residential lobby"
+    },
+    {
+      "src": "assets/img/full/fulbrixdetail_02.webp",
+      "caption": "East Elevation"
+    },
+    {
+      "src": "assets/img/full/fulbrix_04.webp",
+      "caption": "View looking east towards city"
+    },
+    {
+      "src": "assets/img/full/fulbrixdetail_01.webp",
+      "caption": "Facade language"
+    },
+    {
+      "src": "assets/img/full/fulbrix_05.webp",
+      "caption": "Level 4 amenity pool deck"
+    },
+    {
+      "src": "assets/img/full/fulbrix_06.webp",
+      "caption": "Level 27 amenity deck"
+    },
+    {
+      "src": "assets/img/full/fulbrixdetail_04.webp",
+      "caption": "Entry Vestibule Air Curtain Detail"
+    },
+    {
+      "src": "assets/img/full/fulbrix_07.webp",
+      "caption": "Typical apartment interior"
+    },
+    {
+      "src": "assets/img/full/fulbrix_08.webp",
+      "caption": "Typical apartment bedroom"
+    },
+    {
+      "src": "assets/img/full/fulbrix_09.webp",
+      "caption": "Typical corner apartment interior"
+    },
+    {
+      "src": "assets/img/full/fulbrix_10.webp",
+      "caption": "Typical apartment bedroom"
+    }
   ],
   "links": [
-    { "label": "TRA Project website", "url": "https://www.roszak.com/#/fulbrix-160-n-elizabeth/" }
+    {
+      "label": "TRA Project website",
+      "url": "https://www.roszak.com/#/fulbrix-160-n-elizabeth/"
+    }
   ]
 }

@@ -4,15 +4,40 @@
   "subtitle": "Self-Directed Project",
   "year": "2015",
   "role": "Musician / Producer",
-  "tags": ["personal"],
-  "images": [
-    { "src": "assets/img/full/foxpaws_01.webp", "caption": "" }
+  "tags": [
+    "personal"
   ],
-  "body": [
-    { "type": "text", "value": "Learned music production software and put together a few electronic music songs." }
+  "fields": [
+    {"label": "Software", "text": "Ableton Live"},
+    {"label": "Instruments", "text": "Akai MPK 25 keyboard"},
+    {"text": "I took my love of music a step further, from writing songs on the guitar to learning music production software. These tracks are experiments with the tools I was learning, mixed with audio samples from movies I love. Mostly, I was having fun."
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/foxpaws_01.webp",
+      "caption": ""
+    }
+  ],
+  "music": [
+    {
+      "url": "https://soundcloud.com/fox-paws/all-is-boom"
+    },
+    {
+      "url": "https://soundcloud.com/fox-paws/huxley"
+    },
+    {
+      "url": "https://soundcloud.com/fox-paws/secret-machine"
+    },
+    {
+      "url": "https://soundcloud.com/fox-paws/robo-hobo"
+    }
   ],
   "links": [
-    { "label": "EP: Secret Machine", "url": "https://soundcloud.com/fox-paws/sets/secret-machine" }
+    {
+      "label": "EP: Secret Machine",
+      "url": "https://soundcloud.com/fox-paws/sets/secret-machine"
+    }
   ],
   "stripHeight": 400
 }

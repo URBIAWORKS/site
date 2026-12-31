@@ -1,0 +1,32 @@
+{
+  "slug": "caulkin",
+  "title": "Caulkin Music",
+  "subtitle": "Self-Directed Project",
+  "year": "2004-2005",
+  "role": "Guitar Player",
+  "tags": [
+    "personal"
+  ],
+  "fields": [
+    {"label": "Recording Studio", "text": "Gremlen Studios, Aurora IL"},
+    {"label": "Instruments", "text": "Ibanez SA Series Electric Guitar"},
+    {"text": "Caulkin was our post-hardcore band in high school. We played shows throughout the western suburbs and recorded songs for an EP, but some of us left for college before we could finish it. \"Sweet Dreams\" is the only song we completed."
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/caulkin_01.webp",
+      "caption": ""
+    }
+  ],
+  "music": [
+  { "title": "Sweet Dreams", "audio": "https://archive.org/download/caulkinrock/Sweet%20Dreams.mp3" },
+  { "title": "88 (demo)", "audio": "https://archive.org/download/caulkinrock/88%20%28demo%29.mp3" },
+  { "title": "New Beginnings (demo)", "audio": "https://archive.org/download/caulkinrock/New%20Beginnings%20%28demo%29.mp3" },
+  { "title": "Song About War (demo)", "audio": "https://archive.org/download/caulkinrock/Song%20About%20War%20%28demo%29.mp3" }
+],
+"links": [
+  { "label": "Caulkin EP on the Internet Archive", "url": "https://archive.org/details/caulkinrock" }
+],
+  "stripHeight": 400
+}

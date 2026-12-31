@@ -243,7 +243,33 @@
   }
 
   /* ---------- interaction ---------- */
+  function drift(node) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    function between(a, b) { return a + Math.random() * (b - a); }
+
+    var cross = between(60000, 120000);   /* ms to cross: bigger is slower */
+    var bob = between(3000, 6000);        /* ms for one up or down */
+    var rise = between(4, 12);            /* px of up and down */
+
+    var moves = [
+      node.animate([{ left: '-30vw' }, { left: '130vw' }],
+        { duration: cross, delay: -between(0, cross), iterations: Infinity }),
+      node.animate([{ translate: '0 ' + -rise + 'px' }, { translate: '0 ' + rise + 'px' }],
+        { duration: bob, delay: -between(0, bob), iterations: Infinity,
+          direction: 'alternate', easing: 'ease-in-out' })
+    ];
+
+    function pause() { moves.forEach(function (m) { m.pause(); }); }
+    function play() { moves.forEach(function (m) { m.play(); }); }
+
+    node.addEventListener('pointerenter', pause);
+    node.addEventListener('pointerleave', play);
+    node.addEventListener('focus', function () {
+      if (node.matches(':focus-visible')) pause();
+    });
+    node.addEventListener('blur', play);
+  }
   function bind(i) {
     var n = i.node, touch = false, armed = false;
 
@@ -352,20 +378,27 @@
     if (!d) {
       el('p', '', text, 'Could not load this project.');
     } else {
-      var images = (d.images || []).slice().sort(function (a, b) {
-        return a.src.localeCompare(b.src, undefined, { numeric: true });
-      });
+      var images = d.images || [];
 
       var first = images[0] ? figure(images[0]) : null;
 
       el('h2', '', text, title);
-      [i.e.year, d.address]
-        .concat(d.details || [], d.credits || [],
-          d.description || (d.body || []).map(function (b) { return b.value; }))
-        .forEach(function (s) { if (s) el('p', '', text, s); });
+      [i.e.year, d.address].forEach(function (s) { if (s) el('p', '', text, s); });
 
+      /* "fields": bold label + regular text. Older keys still display. */
+      var fields = d.fields || [].concat(d.details || [], d.credits || [],
+        d.description || (d.body || []).map(function (b) { return b.value; }))
+        .map(function (s) { return { text: s }; });
+      var info2 = el('div', 'fields', text);
+      fields.forEach(function (f) {
+        var p = el('p', '', info2);
+        if (f.label) { el('strong', '', p, f.label); p.appendChild(document.createTextNode(' ')); }
+        if (f.text) p.appendChild(document.createTextNode(f.text));
+      });
+
+      var links = el('div', 'links', text);
       (d.links || []).forEach(function (l) {
-        var a = el('a', '', text, l.label);
+        var a = el('a', '', links, l.label);
         a.href = l.url;
         a.target = '_blank';
         a.rel = 'noopener';
@@ -373,12 +406,39 @@
 
       images.slice(1).forEach(figure);
 
-      centre(first);
-      if (first) first.onload = function () { centre(first); };
+        if (d.music) {
+        var music = el('div', 'music');
+        rail.insertBefore(music, text.nextSibling);
+        d.music.forEach(function (m) {
+          if (m.audio) {
+            var box = el('div', 'track', music);
+            el('p', '', box, m.title);
+            var audio = el('audio', '', box);
+            audio.controls = true;
+            audio.preload = 'none';
+            audio.src = m.audio;
+            audio.onplay = function () {
+              music.querySelectorAll('audio').forEach(function (other) {
+                if (other !== audio) other.pause();
+              });
+            };
+            return;
+          }
+
+          var player = el('iframe', m.album ? 'album' : '', music);
+          player.title = 'SoundCloud player: ' + m.url.split('/').pop();
+          player.allow = 'autoplay';
+          player.src = 'https://w.soundcloud.com/player/?visual=false&auto_play=false' +
+            '&show_comments=false&url=' + encodeURIComponent(m.url);
+        });
+      }
     }
 
     strip.addEventListener('wheel', function (e) {
       if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      /* Let long text scroll vertically under the pointer. */
+      var box = e.target.closest('.fields');
+      if (box && box.scrollHeight > box.clientHeight) return;
       e.preventDefault();
       strip.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 16 : 1);
     }, { passive: false });
@@ -443,7 +503,7 @@
             it.img.alt = e.title;
             waits.push(load(it));
           } else {
-            it.node.textContent = '\u2304';
+            it.node.textContent = e.icon || '\u2304';
           }
         } else {
           it.img = el('img', '', it.node);
@@ -452,6 +512,7 @@
         }
 
         bind(it);
+        if (sky) drift(it.node);
         items.push(it);
       });
 

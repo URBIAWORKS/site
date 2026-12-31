@@ -109,7 +109,7 @@ side, startDate, endDate and thumb are no longer used for layout.
 Only buildings and sky objects exist. Remove all other entries from skyline.json; some may return as sky objects when the owner says.
 data/entries/<slug>.json
 
-Unchanged: slug, title, address, description, details, images[{src, caption}], links[{label, url}]. Older body and credits still display. Text order: title, year, address, details, description, links. [ASSUMPTION] Text and captions are left-aligned.
+`slug`, `title`, `address`, `fields[{label, text}]`, `images[{src, caption}]`, `links[{label, url}]`. Each field shows a bold label followed by regular text; either part may be omitted. Older `details`, `description`, `body` and `credits` still display when there are no `fields`. Text order: title, year, address, fields, links. Links stay at the bottom of the strip; long fields scroll above them. [ASSUMPTION] Text and captions are left-aligned.
 
 6. Assets
 Buildings: straight-on elevations, transparent WebP, cropped tight with ground level on the bottom edge. No perspective, foundations or ground shadows. Consistent light and colour.

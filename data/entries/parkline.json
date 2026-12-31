@@ -2,18 +2,26 @@
   "slug": "parkline",
   "title": "Parkline Chicago",
   "address": "50-60 E Randolph St. Chicago, IL",
-    "details": [
-    "Project Architect"
+  "fields": [
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "Client", "text": "TRMC (affiliate to TRA)"},
+    {"label": "General Contractor", "text": "Clark Construction"},
+    {"label": "My Role", "text": "Project Architect"},
+    {"text": "New 26-story apartment tower in Chicago's West Loop, at Randolph and Wabash. 300,000 SF, 190 apartments and 24 penthouse apartments."
+    },
+    {"label": "Sustainability", "text": "Green Globes - 2 Globes"}
   ],
-  "description": "New 26-story apartment tower in Chicago's West Loop, at Randolph and Wabash. 300,000 SF, 190 apartments and 24 luxury apartments. Green Globes certification - 2 Globes",
-  "images": [
+    "images": [
     { "src": "assets/img/full/parkline_01.webp", "caption": "View looking northwest" },
     { "src": "assets/img/full/parkline_02.webp", "caption": "Residential entry and canopy" },
+    { "src": "assets/img/full/parklinedetail_03.webp", "caption": "Entry LVL portal detail" },
     { "src": "assets/img/full/parkline_03.webp", "caption": "18th floor residential amenity lounge" },
     { "src": "assets/img/full/parkline_04.webp", "caption": "18th floor residential amenity lounge and fireplace" },
     { "src": "assets/img/full/parkline_05.webp", "caption": "Reception desk" },
-    { "src": "assets/img/full/parkline_06.webp", "caption": "Luxury apartment" },
-    { "src": "assets/img/full/parkline_07.webp", "caption": "Luxury apartment bedroom" },
+    { "src": "assets/img/full/parklinedetail_02.webp", "caption": "Penthouse apartment floor plan" },
+    { "src": "assets/img/full/parkline_06.webp", "caption": "Penthouse apartment" },
+    { "src": "assets/img/full/parkline_07.webp", "caption": "Penthouse apartment bedroom" },
+    { "src": "assets/img/full/parklinedetail_01.webp", "caption": "Typical 2-bedroom apartment floor plan" },
     { "src": "assets/img/full/parkline_08.webp", "caption": "Typical apartment" },
     { "src": "assets/img/full/parkline_09.webp", "caption": "Typical apartment bedroom" }
   ],

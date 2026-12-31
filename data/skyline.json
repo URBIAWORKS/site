@@ -4,21 +4,24 @@
     "title": "Backyard Playground",
     "year": "2026",
     "sortDate": "2026-06-01",
-    "type": "sky"
+    "type": "sky",
+    "icon": "︾"
   },
   {
     "slug": "dingly",
     "title": "Dingly App",
     "year": "2025",
     "sortDate": "2025-01-01",
-    "type": "sky"
+    "type": "sky",
+    "icon": "✈"
   },
   {
     "slug": "areapp",
     "title": "ARE 5.0 Study App",
     "year": "2025",
     "sortDate": "2024-10-01",
-    "type": "sky"
+    "type": "sky",
+    "icon": "✈"
   },
   {
     "slug": "ah",
@@ -28,7 +31,7 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/ah.webp",
-    "scale": 50,
+    "scale": 80,
     "gapAfter": 0
   },
   {
@@ -47,8 +50,8 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/fulbrix.webp",
-    "scale": 120,
-    "gapAfter": -20
+    "scale": 180,
+    "gapAfter": -100
   },
   {
     "slug": "parkline",
@@ -58,7 +61,7 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/parkline.webp",
-    "scale": 100,
+    "scale": 180,
     "gapAfter": -30
   },
   {
@@ -69,7 +72,7 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/tribune.webp",
-    "scale": 170,
+    "scale": 250,
     "gapAfter": -100
   },
   {
@@ -80,7 +83,7 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/butler.webp",
-    "scale": 40,
+    "scale": 70,
     "gapAfter": -80
   },
   {
@@ -101,14 +104,15 @@
     "built": true,
     "asset": "assets/img/thumbs/ford.webp",
     "scale": 20,
-    "gapAfter": 0
+    "gapAfter": -20
   },
   {
     "slug": "foxpaws",
     "title": "Fox Paws - Music",
     "year": "2011",
     "sortDate": "2011-09-01",
-    "type": "sky"
+    "type": "sky",
+    "icon": "☁"
   },
   {
     "slug": "apl",
@@ -118,8 +122,8 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/apl.webp",
-    "scale": 40,
-    "gapAfter": 0
+    "scale": 60,
+    "gapAfter": -50
   },
   {
     "slug": "aquaponics",
@@ -137,7 +141,7 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/house.webp",
-    "scale": 20,
+    "scale": 40,
     "gapAfter": -10
   },
   {
@@ -145,7 +149,8 @@
     "title": "Caulkin - Music",
     "year": "2004 - 2005",
     "sortDate": "2004-06-01",
-    "type": "sky"
+    "type": "sky",
+    "icon": "☁"
   },
 
 {
@@ -157,7 +162,7 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/1200.webp",
-    "scale": 150,
+    "scale": 200,
     "gapAfter": 0
   },
   {
@@ -168,7 +173,7 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/morgan.webp",
-    "scale": 100,
+    "scale": 170,
     "gapAfter": -24
   },
   {    
@@ -179,7 +184,7 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/tempe.webp",
-    "scale": 120,
+    "scale": 170,
     "gapAfter": 0
   },
   {    
@@ -190,7 +195,7 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/jacksonville.webp",
-    "scale": 150,
+    "scale": 190,
     "gapAfter": -24
   },
   {    
@@ -201,7 +206,7 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/carpenter.webp",
-    "scale": 150,
+    "scale": 190,
     "gapAfter": -24
   }
 ]

@@ -1,0 +1,23 @@
+{
+  "slug": "dingly",
+  "title": "Dingly Interval Timer App",
+  "subtitle": "Self-Directed Project",
+  "year": "2025",
+  "fields": [
+    {"label": "My Role", "text": "Developer"},
+    {"label": "Publishing Name", "text": "UrbiaWorks"},
+    {"text": "I built Dingly with AI tools to solve a simple problem: when doing yoga and other exercises at home, I just needed something with a simple interface to ding at set intervals. It also gave me a chance to learn a few new software tools. It is for my own use and isn't published."
+    },
+    {"label": "Software", "text": "Gemini, Microsoft Visual Studio, Android Studio"}
+  ],
+  "images": [
+    { "src": "assets/img/full/dingly_01.webp", "caption": "Splash screen / timer" },
+    { "src": "assets/img/full/dingly_02.webp", "caption": "Timer on" },
+    { "src": "assets/img/full/dingly_03.webp", "caption": "Change timer and interval" },
+    { "src": "assets/img/full/dingly_05.webp", "caption": "Save configuration" }
+  ],
+  "links": [
+    { "label": "", "url": "" }
+  ],
+  "stripHeight": 500
+}
