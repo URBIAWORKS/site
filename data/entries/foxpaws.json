@@ -5,6 +5,9 @@
   "year": "2015",
   "role": "Musician / Producer",
   "tags": ["personal"],
+  "images": [
+    { "src": "assets/img/full/foxpaws_01.webp", "caption": "" }
+  ],
   "body": [
     { "type": "text", "value": "Learned music production software and put together a few electronic music songs." }
   ],

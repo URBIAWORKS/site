@@ -155,6 +155,140 @@
     entries.forEach(function (entry, index) {
       container.appendChild(createEntryRow(entry, index));
     });
+
+    /* Re-run the layout whenever a tile changes height (image loaded,
+       caption rewrapped on resize). */
+    var queued = false;
+    var queue = function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; layout(container); });
+    };
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(queue);
+      container.querySelectorAll('.tile').forEach(function (t) { observer.observe(t); });
+    }
+    window.addEventListener('resize', queue);
+    layout(container);
+  }
+
+  /* ---- vertical layout ----------------------------------------------------
+     No fixed time scale. Newest at the top. Each tile sits on a horizontal
+     rule at the BOTTOM of its duration line (its start date), or at its own
+     date if it has no duration. Tiles on one side stay --entry-gap apart. */
+
+  function token(name) {
+    return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
+  }
+
+  /* "YYYY-MM-DD", "YYYY" or "present". A bare year means 1 January as a
+     start and 31 December as an end. */
+  function toTime(value, isEnd) {
+    if (value === 'present') return Infinity;
+    if (/^\d{4}$/.test(value)) value += isEnd ? '-12-31' : '-01-01';
+    return Date.parse(value);
+  }
+
+  function layout(container) {
+    var gap = token('--entry-gap');
+    var step = gap / 2;                  // least height between two dates
+    var items = entries.map(function (e) {
+      var lasts = !!(e.startDate && e.endDate);
+      return {
+        entry: e,
+        row: rowFor(e.slug),
+        side: e.side === 'personal' ? 'personal' : 'work',
+        start: toTime(lasts ? e.startDate : e.sortDate),
+        end: lasts ? toTime(e.endDate, true) : null,
+        lasts: lasts,
+        layer: 0                          // 0 = no line: rule starts at spine
+      };
+    });
+
+    /* Hierarchy: employment lines take the layers nearest the spine; all other
+       lines start outside them, so projects fall within their employment. */
+    ['work', 'personal'].forEach(function (side) {
+      var lines = items
+        .filter(function (it) { return it.lasts && it.side === side; })
+        .sort(function (a, b) { return a.start - b.start; });
+      var used = 0;
+      [true, false].forEach(function (isJob) {
+        var busyUntil = [];
+        lines
+          .filter(function (it) { return (it.entry.kind === 'employment') === isJob; })
+          .forEach(function (it) {
+            var i = 0;
+            while (i < busyUntil.length && busyUntil[i] > it.start) i++;
+            busyUntil[i] = it.end;
+            it.layer = used + i + 1;
+          });
+        used += busyUntil.length;
+      });
+    });
+    items.forEach(function (it) { it.row.style.setProperty('--layer', it.layer); });
+
+    /* Heights are counted UPWARD from the oldest date. */
+    var times = [];
+    items.forEach(function (it) {
+      [it.start, it.end].forEach(function (t) {
+        if (t !== null && times.indexOf(t) === -1) times.push(t);
+      });
+    });
+    times.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+
+    var floor = { work: 0, personal: 0 };  // lowest free height on each side
+    var rise = {};                          // date -> height
+    var last = 0;
+    times.forEach(function (t, n) {
+      var starting = items.filter(function (it) { return it.start === t; });
+      var h = n ? last + step : 0;
+      if (starting.length) {
+        h = Math.max(h, floor[starting[0].side]);
+        starting.forEach(function (it) { h = Math.max(h, floor[it.side]); });
+      }
+      rise[t] = h;
+      last = h;
+      starting.forEach(function (it) {
+        it.bottom = Math.max(h, floor[it.side]);
+        floor[it.side] = it.bottom + it.row.offsetHeight +
+                         gap * (it.entry.spaceAfter || 1);
+        last = Math.max(last, it.bottom);
+      });
+    });
+
+    var height = last;
+    items.forEach(function (it) {
+      height = Math.max(height, it.bottom + it.row.offsetHeight);
+    });
+    items.forEach(function (it) {
+      it.row.style.top = (height - it.bottom - it.row.offsetHeight) + 'px';
+    });
+    container.style.height = height + 'px';
+
+    /* One vertical line per entry with BOTH startDate and endDate. */
+    container.querySelectorAll('.duration-line').forEach(function (el) { el.remove(); });
+    var endGap = token('--line-end-gap');
+    items.forEach(function (it) {
+      if (!it.lasts) return;
+      var top = height - Math.max(rise[it.end], it.bottom);
+      /* Stop short of the next line up in the same position. */
+      items.forEach(function (next) {
+        if (next !== it && next.lasts && next.side === it.side &&
+            next.layer === it.layer && next.start > it.start) {
+          var meet = height - next.bottom + endGap;
+          /* Back-to-back dates close up even if the next tile was pushed. */
+          top = next.start === it.end ? meet : Math.max(top, meet);
+        }
+      });
+      var line = document.createElement('div');
+      line.className = 'duration-line ' + it.side;
+      line.dataset.slug = it.entry.slug;
+      line.setAttribute('aria-hidden', 'true');
+      line.style.setProperty('--layer', it.layer);
+      line.style.top = top + 'px';
+      line.style.height = Math.max(0, height - it.bottom - top) + 'px';
+      container.appendChild(line);
+    });
   }
 
   function createEntryRow(entry, index) {
@@ -284,7 +418,7 @@
     }
 
     /* text column after the first image */
-    rail.appendChild(stripText(data));
+    rail.appendChild(stripText(entry, data));
 
     /* remaining images after the text — all loaded eagerly, and collected
        so the centring can re-run as each one decodes. */
@@ -348,9 +482,7 @@
   }
 
   /* Bring the first image over the anchor (thumbnail) with a SCROLL offset.
-     The scroll↔movement relationship is calibrated empirically (nudge and
-     measure) instead of assuming a scrollLeft sign convention, which
-     browsers disagree on for RTL scrollers. */
+     Raising scrollLeft moves content left in both LTR and RTL scrollers. */
   function centreFirstImage(row, img, anchor) {
     var strip = row.querySelector('.strip');
     if (!strip) return;
@@ -359,39 +491,23 @@
       var r = el.getBoundingClientRect();
       return r.left + r.width / 2;
     };
-    var delta = centreOf(anchor) - centreOf(img);  // where the image must move
-    if (!delta) return;
-
-    var probe = 40;
-    var before = centreOf(img);
-    strip.scrollLeft += probe;
-    var perUnit = (centreOf(img) - before) / probe;   /* ≈ −1 LTR, +1 RTL */
-    if (!perUnit) return;
-    strip.scrollLeft += (delta / perUnit) - probe;    /* browser clamps to range */
+    strip.scrollLeft += centreOf(img) - centreOf(anchor);
   }
 
   /* Vertical mouse wheel over the strip scrolls it horizontally, away from
-     the spine. Horizontal trackpad deltas and touch panning are already
-     native. At either end of the rail the wheel is released so the page
-     itself keeps scrolling. */
+     the spine. Sideways trackpad gestures and touch panning stay native.
+     The page never takes over the wheel while the pointer is on the strip,
+     including at either end. */
   function bindWheelScroll(strip) {
     var railEl = strip.querySelector('.strip-rail');
     var rtl = !!railEl && getComputedStyle(railEl).direction === 'rtl';
     strip.addEventListener('wheel', function (e) {
-      if (e.deltaX !== 0 || e.deltaY === 0) return;  // native handles sideways input
-      var max = strip.scrollWidth - strip.clientWidth;
-      if (max <= 0) return;                          // rail fits: page scrolls
-      var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;  // lines → px
-      var lo = rtl ? -max : 0;
-      var hi = rtl ? 0 : max;
-      var target = strip.scrollLeft + (rtl ? -dy : dy);
-      if (target <= lo || target >= hi) {
-        var atEdge = rtl ? (target >= 0 || target <= -max)
-                         : (target <= 0 || target >= max);
-        if (atEdge) return;                          // nothing left: page scrolls
-      }
+      if (e.ctrlKey) return;                                  // zoom
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;    // sideways: native
+      if (strip.scrollWidth <= strip.clientWidth) return;     // nothing to scroll
       e.preventDefault();
-      strip.scrollLeft = Math.min(hi, Math.max(lo, target));
+      var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;  // lines -> px
+      strip.scrollLeft += rtl ? -dy : dy;                     // browser clamps
     }, { passive: false });
   }
 
@@ -418,39 +534,44 @@
     return fig;
   }
 
-  function stripText(data) {
+  /* Text column: title, date, address, detail lines, then description.
+     The date comes from timeline.json's "year", so it is typed only once. */
+  function stripText(entry, data) {
     var box = document.createElement('div');
     box.className = 'strip-text';
 
-    if (data.title) {
-      var h = document.createElement('h2');
-      h.textContent = data.title;
-      h.style.fontSize = 'var(--font-strip-title)';
-      box.appendChild(h);
-    }
-    if (data.year) {
-      var y = document.createElement('p');
-      y.textContent = data.year;
-      box.appendChild(y);
+    function add(tag, className, text) {
+      if (!text) return;
+      var el = document.createElement(tag);
+      el.className = className;
+      el.textContent = text;
+      box.appendChild(el);
     }
 
-    (data.body || []).forEach(function (block) {
-      if (block.type === 'text' && block.value) {
-        var p = document.createElement('p');
-        p.textContent = block.value;
-        box.appendChild(p);
-      } else if (block.type === 'quote' && block.value) {
-        var q = document.createElement('blockquote');
-        q.textContent = block.value;
-        if (block.attribution) {
-          var c = document.createElement('cite');
-          c.textContent = block.attribution;
-          q.appendChild(c);
-        }
-        box.appendChild(q);
-      }
-      /* unknown block types are skipped silently (brief §4) */
-    });
+    add('h2', 'strip-title', data.title || entry.title);
+    add('p', 'strip-date', entry.year);
+    add('p', 'strip-address', data.address);
+
+    /* "details": one line each */
+    var lines = [].concat(data.details || [], data.credits || []);
+    if (lines.length) {
+      var list = document.createElement('div');
+      list.className = 'strip-details';
+      lines.forEach(function (text) {
+        var line = document.createElement('div');
+        line.textContent = text;
+        list.appendChild(line);
+      });
+      box.appendChild(list);
+    }
+
+    /* "description": one string, or a list of paragraphs. Older files that
+       use "body" text blocks still work. */
+    var paragraphs = data.description ? [].concat(data.description) :
+      (data.body || [])
+        .filter(function (b) { return b.type === 'text' || b.type === 'quote'; })
+        .map(function (b) { return b.value; });
+    paragraphs.forEach(function (text) { add('p', 'strip-description', text); });
 
     if (data.links && data.links.length > 0) {
       var ul = document.createElement('ul');
@@ -466,12 +587,6 @@
         ul.appendChild(li);
       });
       box.appendChild(ul);
-    }
-
-    if (data.credits) {
-      var cr = document.createElement('p');
-      cr.textContent = data.credits;
-      box.appendChild(cr);
     }
 
     return box;

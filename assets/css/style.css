@@ -11,18 +11,26 @@
   /* Colour */
   --paper: #ffffff;
   --ink: #111111;
-  --spine: rgba(0, 0, 0, .18);
+  --spine: rgba(0, 0, 0, .7);            /* center spine */
+  --duration-line: rgba(0, 0, 0, .18);   /* project duration lines */
   --accent: var(--ink);              /* reserved; set when the owner chooses */
 
+  --behind-opacity: .5;                /* timeline behind an open strip */
+
   /* Spacing */
-  --gutter: 12px;                    /* spine-to-tile distance, both sides */
+  --gutter: 36px;                    /* spine-to-tile distance, both sides */
   --tile-caption-gap: 10px;          /* image → title line */
   --tile-caption-leading: 4px;       /* title line → year line */
-  --entry-gap: 72px;                 /* standard vertical rhythm */
+  --entry-gap: 30px;                 /* minimum space between entries */
+  --layer-offset: 6px;               /* spacing between duration lines */
+  --line-end-gap: 2px;               /* between lines that would touch */
+  --line-width: 1px;                 /* spine, duration lines, entry rules */
+  --strip-caption-gap: 4px;          /* strip image → its caption */
   --strip-gap: 24px;                 /* between images in an open strip */
-  --strip-pan-pad: 50vw;             /* blank scroll headroom at the outer end
-                                        of a rail, so the first image can be
-                                        scrolled to the thumbnail's centre */
+  --strip-pan-pad: calc(50vw + var(--thumb-width));
+                                     /* blank scroll room at BOTH ends of a
+                                        rail, so the first image can always
+                                        reach the thumbnail's centre */
 
   /* Sizes */
   --thumb-width: 200px;
@@ -76,9 +84,18 @@ body {
   left: 50%;
   top: 0;
   bottom: 0;
-  width: 1px;
+  width: var(--line-width);
   background-color: var(--spine);
 }
+
+.duration-line {
+  position: absolute;
+  width: var(--line-width);
+  background-color: var(--duration-line);
+}
+
+.duration-line.work     { left: calc(50% - var(--layer) * var(--layer-offset)); }
+.duration-line.personal { left: calc(50% + var(--layer) * var(--layer-offset)); }
 
 /* ---- Entry rows: ONE grid per entry --------------------------------------
    Each entry is a full-width row, two equal columns, a gap of twice the
@@ -86,39 +103,44 @@ body {
    geometry — nothing computes it. */
 
 .timeline-entry {
-  position: relative;                 /* anchor for the tick AND the strip */
+  position: absolute;                 /* top set by the JS layout; also the
+                                         anchor for the tick AND the strip */
+  left: 0;
+  right: 0;
+  pointer-events: none;               /* rows overlap across the two sides */
+  padding-bottom: var(--tile-caption-leading);  /* caption → rule */
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: calc(var(--gutter) * 2);
-  /* vertical rhythm; per-entry stretch via --space-after set by the JS
-     from the entry's optional spaceAfter field (multiplier, default 1) */
-  margin-bottom: calc(var(--entry-gap) * var(--space-after, 1));
 }
 
-/* Tick: hairline from spine to tile edge, exactly the gutter long.
-   TEMPORARILY HIDDEN — reintroduced later. Uncomment all three rules. */
-/*
+/* Horizontal rule under each entry: from its duration line (or the spine,
+   when it has none) out to the far end of the thumbnail. --layer is set on
+   the row by the JS. */
 .timeline-entry::after {
   content: "";
   position: absolute;
-  top: 10px;
-  width: var(--gutter);
-  height: 1px;
-  background-color: var(--spine);
+  bottom: 0;
+  height: var(--line-width);
+  width: calc(var(--gutter) + min(var(--thumb-width), 50% - var(--gutter))
+              - var(--layer, 0) * var(--layer-offset) + var(--line-width));
+  background-color: var(--duration-line);
 }
 
 .timeline-entry[data-side="work"]::after {
-  right: 50%;
+  right: calc(50% + var(--layer, 0) * var(--layer-offset) - var(--line-width));
 }
 
 .timeline-entry[data-side="personal"]::after {
-  left: 50%;
+  left: calc(50% + var(--layer, 0) * var(--layer-offset));
 }
-*/
 
 /* ---- Tile ----------------------------------------------------------------
    The tile is a DIRECT child of the entry grid. Explicit placement —
    never auto-placement, which would alternate regardless of data. */
+
+.tile,
+.strip { pointer-events: auto; }
 
 .tile {
   grid-row: 1;
@@ -212,6 +234,10 @@ body {
   scrollbar-width: none;              /* no scrollbar: the timeline's white
                                          canvas reads as infinite space */
   padding-bottom: var(--tile-caption-gap);
+  /* One solid band from the top of the images to the bottom of the captions.
+     content-box leaves the padding clear without moving the strip. */
+  background-color: var(--paper);
+  background-clip: content-box;
 }
 
 .strip::-webkit-scrollbar { display: none; }   /* Chromium/Safari */
@@ -229,11 +255,9 @@ body {
   width: max-content;                 /* rail may exceed the window; scrolls */
 }
 
-/* Blank scroll headroom at the rail's OUTER end (away from the spine):
-   without it an edge image could never be scrolled to the thumbnail's
-   centre. The blank white reads as the canvas continuing. */
-.timeline-entry[data-side="work"] .strip-rail     { padding-inline-end: var(--strip-pan-pad); }
-.timeline-entry[data-side="personal"] .strip-rail { padding-inline-start: var(--strip-pan-pad); }
+/* Blank scroll room at both ends of the rail. The blank white reads as the
+   canvas continuing. */
+.strip-rail { padding-inline: var(--strip-pan-pad); }
 
 .strip-rail img {
   display: block;
@@ -249,9 +273,17 @@ body {
 .strip-figure { flex: none; }
 
 .strip-caption {
-  margin-top: var(--tile-caption-gap);
+  margin-top: var(--strip-caption-gap);
   font-size: var(--font-timeline);
 }
+
+/* Captions and text column: right-aligned on work (career) entries,
+   left-aligned on personal ones. */
+.timeline-entry[data-side="work"] .strip-caption,
+.timeline-entry[data-side="work"] .strip-text { text-align: right; }
+
+.timeline-entry[data-side="personal"] .strip-caption,
+.timeline-entry[data-side="personal"] .strip-text { text-align: left; }
 
 /* Text column, after the first image */
 .strip-text {
@@ -260,7 +292,15 @@ body {
   font-size: var(--font-strip-text);
 }
 
-.strip-text p { margin-bottom: var(--tile-caption-gap); }
+.strip-title {
+  font-size: var(--font-strip-title);
+  line-height: 1.2;
+  margin-bottom: var(--tile-caption-leading);
+}
+
+.strip-address,
+.strip-description,
+.strip-details { margin-top: var(--tile-caption-gap); }
 
 .strip-links {
   list-style: none;
@@ -268,6 +308,18 @@ body {
 }
 
 .strip-links a { color: var(--accent); }
+
+/* Everything behind an open strip fades. The strip itself has a solid paper
+   background (see .strip). */
+.timeline::before,
+.duration-line,
+.tile,
+.timeline-entry::after { transition: opacity 200ms ease-out; }
+
+body.has-open-strip .timeline::before,
+body.has-open-strip .duration-line,
+body.has-open-strip .tile,
+body.has-open-strip .timeline-entry::after { opacity: var(--behind-opacity); }
 
 /* ---- Close control (✕, top right of the page) ---------------------------- */
 

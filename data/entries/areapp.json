@@ -6,12 +6,12 @@
   "role": "Developer",
   "tags": ["personal"],
   "images": [
-    { "src": "assets/img/full/are_01.webp", "caption": "Project visualization" },
-    { "src": "assets/img/full/are_02.webp", "caption": "" },
-    { "src": "assets/img/full/are_03.webp", "caption": "" },
-    { "src": "assets/img/full/are_04.webp", "caption": "" },
-    { "src": "assets/img/full/are_05.webp", "caption": "" },
-    { "src": "assets/img/full/are_06.webp", "caption": "" }
+    { "src": "assets/img/full/are_01.webp", "caption": "Splash screen" },
+    { "src": "assets/img/full/are_02.webp", "caption": "Exam splash screen" },
+    { "src": "assets/img/full/are_03.webp", "caption": "Example question screen" },
+    { "src": "assets/img/full/are_04.webp", "caption": "Example incorrect and correct answer" },
+    { "src": "assets/img/full/are_05.webp", "caption": "Example flashcards screen" },
+    { "src": "assets/img/full/are_06.webp", "caption": "Sample Visual Studio code" }
   ],
   "body": [
     { "type": "text", "value": "Working with AI tools, created an app for studying for the NCARB ARE 5.0 exams. Users can choose which exam to study for and practice 100 sample questions with feedback on correct answers. All exams feature lists of commonly used terms. The app is available for free on the Google Play app store." }

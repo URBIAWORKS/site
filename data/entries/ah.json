@@ -1,0 +1,23 @@
+{
+  "slug": "ah",
+  "title": "Arbor House",
+  "address": "25 E Algonquin Rd. Arlington Heights, IL",
+  "details": ["Senior Architect"],
+  "description": "New 8-story apartment complex at south gateway into Village. 3.8-acre site development. 500,000 SF building, 301 apartments with 10% affordable.",
+   "images": [
+    { "src": "assets/img/full/ah_01.webp", "caption": "View looking southeast" },
+    { "src": "assets/img/full/ah_02.webp", "caption": "Facade articulation and landscaping" },
+    { "src": "assets/img/full/ah_03.webp", "caption": "View looking southwest" },
+    { "src": "assets/img/full/ah_04.webp", "caption": "Entrance and drive aisle" },
+    { "src": "assets/img/full/ah_05.webp", "caption": "Residential entry and drop-off" },
+    { "src": "assets/img/full/ah_06.webp", "caption": "Level 4 amenity pool deck" },
+    { "src": "assets/img/full/ah_07.webp", "caption": "Residential lobby" },
+    { "src": "assets/img/full/ah_08.webp", "caption": "Level 4 amenities" },
+    { "src": "assets/img/full/ah_09.webp", "caption": "Level 4 golf simulator" },
+    { "src": "assets/img/full/ah_10.webp", "caption": "Typical apartment living room" },
+    { "src": "assets/img/full/ah_11.webp", "caption": "Typical apartment living room" }
+  ],
+  "links": [
+    { "label": "TRA Project website", "url": "https://www.roszak.com/#/arlington-heights/" }
+  ]
+}

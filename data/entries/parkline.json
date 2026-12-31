@@ -1,27 +1,23 @@
 {
   "slug": "parkline",
   "title": "Parkline Chicago",
-  "subtitle": "One line, sixty characters at most",
-  "year": "2019 - 2021",
-  "role": "Project Architect",
-  "tags": ["work"],
-  "images": [
-    { "src": "assets/img/full/parkline_01.webp", "caption": "Project visualization" },
-    { "src": "assets/img/full/parkline_02.webp", "caption": "" },
-    { "src": "assets/img/full/parkline_03.webp", "caption": "" },
-    { "src": "assets/img/full/parkline_04.webp", "caption": "" },
-    { "src": "assets/img/full/parkline_05.webp", "caption": "" },
-    { "src": "assets/img/full/parkline_06.webp", "caption": "" },
-    { "src": "assets/img/full/parkline_07.webp", "caption": "" },
-    { "src": "assets/img/full/parkline_08.webp", "caption": "" },
-    { "src": "assets/img/full/parkline_09.webp", "caption": "" }
+  "address": "50-60 E Randolph St. Chicago, IL",
+    "details": [
+    "Project Architect"
   ],
-  "body": [
-    { "type": "text", 
-    "value": "50-60 E Randolph St., Chicago, IL. New 26-story apartment tower in Chicago's West Loop, at Randolph and Wabash. 300,000 SF, 190 apartments and 24 luxury apartments. Green Globes certification - 2 Globes" }
+  "description": "New 26-story apartment tower in Chicago's West Loop, at Randolph and Wabash. 300,000 SF, 190 apartments and 24 luxury apartments. Green Globes certification - 2 Globes",
+  "images": [
+    { "src": "assets/img/full/parkline_01.webp", "caption": "View looking northwest" },
+    { "src": "assets/img/full/parkline_02.webp", "caption": "Residential entry and canopy" },
+    { "src": "assets/img/full/parkline_03.webp", "caption": "18th floor residential amenity lounge" },
+    { "src": "assets/img/full/parkline_04.webp", "caption": "18th floor residential amenity lounge and fireplace" },
+    { "src": "assets/img/full/parkline_05.webp", "caption": "Reception desk" },
+    { "src": "assets/img/full/parkline_06.webp", "caption": "Luxury apartment" },
+    { "src": "assets/img/full/parkline_07.webp", "caption": "Luxury apartment bedroom" },
+    { "src": "assets/img/full/parkline_08.webp", "caption": "Typical apartment" },
+    { "src": "assets/img/full/parkline_09.webp", "caption": "Typical apartment bedroom" }
   ],
   "links": [
     { "label": "TRA Project Website", "url": "https://www.roszak.com/#/60-east-randolph/" }
-  ],
-  "credits": "Optional line of collaborators"
+  ]
 }
