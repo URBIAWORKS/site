@@ -13,21 +13,23 @@
     "year": "2026",
     "sortDate": "2026-06-01",
     "kind": "project",
+    "thumb": "assets/img/thumbs/playground_01.webp",
     "side": "personal"
   },
   {
     "slug": "dingly",
     "title": "Dingly App",
     "year": "2025",
-    "sortDate": "2025-10-01",
+    "sortDate": "2025-01-01",
     "kind": "project",
+    "thumb": "assets/img/thumbs/dingly_01.webp",
     "side": "personal"
   },
   {
     "slug": "areapp",
     "title": "ARE 5.0 Study App",
     "year": "2025",
-    "sortDate": "2025-02-01",
+    "sortDate": "2024-10-01",
     "kind": "project",
     "thumb": "assets/img/thumbs/are_01.webp",
     "side": "personal"
@@ -36,10 +38,11 @@
     "slug": "1200",
     "title": "1200 W Carroll",
     "year": "2024-2026",
-    "sortDate": "2024-06-01",
+    "sortDate": "2025-06-01",
     "startDate": "2024-06-01",
     "endDate": "present",
     "kind": "project",
+    "thumb": "assets/img/thumbs/1200_01.webp",
     "side": "work"
   },
   {
@@ -70,6 +73,7 @@
     "year": "2021",
     "sortDate": "2021-06-01",
     "kind": "project",
+    "thumb": "assets/img/thumbs/elmwood_01.webp",
     "side": "personal"
   },
   {
@@ -113,6 +117,7 @@
     "startDate": "2016-02-01",
     "endDate": "2019-02-22",
     "kind": "project",
+    "thumb": "assets/img/thumbs/tribune_01.webp",
     "side": "work"
   },
   {
@@ -123,6 +128,7 @@
     "startDate": "2015-12-01",
     "endDate": "2016-12-01",
     "kind": "project",
+    "thumb": "assets/img/thumbs/butler_01.webp",
     "side": "work"
   },
   {
@@ -153,6 +159,7 @@
     "startDate": "2014-08-28",
     "endDate": "2015-10-01",
     "kind": "project",
+    "thumb": "assets/img/thumbs/kanecounty_01.webp",
     "side": "work"
   },
   {
