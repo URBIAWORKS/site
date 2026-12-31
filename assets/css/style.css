@@ -1,369 +1,110 @@
-/* ==========================================================================
-   style.css — Adrien Binet Portfolio
-   One design at every width. No structural media queries.
-   Every tunable value is defined ONCE here, mirroring docs/TOKENS.md.
-   Structure: see docs/BRIEF.md §3.
-   ========================================================================== */
+/* Tokens: mirror docs/TOKENS.md. Change a value in both places. */
+:root{
+  /* Skyline */
+  --ground-position:100%;
+  --ground-line-width:30px;
+  --building-gap:24px;
+  --edge-padding:48px;
+  --max-zoom:4;
+  --base-height:600px;
+  --sky-clearance:160px;
+  --line-width:1px;
+  --pan-step:40px;
 
-/* ---- Tokens (keep in sync with docs/TOKENS.md) -------------------------- */
+  /* Hover text and sky */
+  --leader-length:120px;
+  --leader-text-gap:8px;
+  --hover-text-width:180px;
+  --sun-size:44px;
+  --sun-inset:32px;
+  --touch-target:44px;
+  --hover-scale:1.05;
 
-:root {
-  /* Colour */
-  --paper: #ffffff;
-  --ink: #111111;
-  --spine: rgba(0, 0, 0, .7);            /* center spine */
-  --duration-line: rgba(0, 0, 0, .18);   /* project duration lines */
-  --accent: var(--ink);              /* reserved; set when the owner chooses */
-
-  --behind-opacity: .5;                /* timeline behind an open strip */
-
-  /* Spacing */
-  --gutter: 36px;                    /* spine-to-tile distance, both sides */
-  --tile-caption-gap: 10px;          /* image → title line */
-  --tile-caption-leading: 4px;       /* title line → year line */
-  --entry-gap: 30px;                 /* minimum space between entries */
-  --layer-offset: 6px;               /* spacing between duration lines */
-  --line-end-gap: 2px;               /* between lines that would touch */
-  --line-width: 1px;                 /* spine, duration lines, entry rules */
-  --strip-caption-gap: 4px;          /* strip image → its caption */
-  --strip-gap: 24px;                 /* between images in an open strip */
-  --strip-pan-pad: calc(50vw + var(--thumb-width));
-                                     /* blank scroll room at BOTH ends of a
-                                        rail, so the first image can always
-                                        reach the thumbnail's centre */
-
-  /* Sizes */
-  --thumb-width: 200px;
-  --full-height: 500px;              /* uniform strip image display height */
-  --strip-text-width: 320px;
-  --strip-close-inset: 16px;         /* ✕ offset from page corner */
-  --tap-target: 44px;                /* min touch extent for the ✕ */
+  /* Strip */
+  --strip-height:600px;
+  --strip-padding:16px;
+  --full-height:540px;
+  --full-export-height:1080px;
+  --strip-caption-gap:4px;
+  --strip-gap:24px;
+  --strip-text-width:320px;
 
   /* Type */
-  --font-timeline: 12px;             /* ALL timeline text, every width */
-  --font-strip-title: 24px;          /* inside an open strip only */
-  --font-strip-text: 14px;           /* inside an open strip only */
+  --font-family:"Helvetica Neue",Arial,system-ui,sans-serif;
+  --font-skyline:12px;
+  --font-strip-text:14px;
+  --font-strip-title:20px;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-               "Helvetica Neue", Arial, system-ui, sans-serif;
+  /* Colour */
+  --paper:#ffffff;
+  --ink:#111111;
+  --ground-line:rgba(0, 0, 0, 0.788);
+  --leader-line:rgba(0,0,0,.18);
+  --accent:var(--ink);
+  --behind-opacity:.5;
+
+  /* Motion */
+  --flip-duration:900ms;
+  --strip-duration:200ms;
+  --focus-duration:120ms;
 }
 
-/* ---- Base ---------------------------------------------------------------- */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font:var(--font-skyline)/1.4 var(--font-family)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button{background:none;border:0;font:inherit;color:inherit;cursor:pointer}
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ---------- skyline ---------- */
+.skyline{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;transition:opacity var(--strip-duration)}
+.has-strip .skyline{opacity:var(--behind-opacity)}
 
-html, body { overflow-x: hidden; }   /* the strip is the only horizontal
-                                        scroller; the page itself never scrolls
-                                        sideways */
+.flipper{position:absolute;left:0;right:0;height:0;transform:perspective(2000px) rotateX(0deg);transition:transform var(--flip-duration)}
+.night .flipper{transform:perspective(2000px) rotateX(180deg)}
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--paper);
-  color: var(--ink);
-  font-size: var(--font-timeline);
-  line-height: 1.5;
-}
+/* the .ground rule */
+.ground{position:absolute;left:0;right:0;top:0;height:var(--ground-line-width);background:var(--ground-line)}
 
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
+.building{position:absolute;transform-origin:50% 100%;transition:transform var(--focus-duration)}
+.building.unbuilt{transform-origin:50% 0}
+.building:hover,.building:focus-visible{transform:scale(var(--hover-scale))}
+.building img{display:block;width:100%;height:100%}
+.building.unbuilt img{transform:scaleY(-1)}
+.building.unbuilt,.night .building.built{visibility:hidden}
+.night .building.unbuilt{visibility:visible}
+.flipping .building{visibility:visible!important;pointer-events:none}
 
-/* ---- Timeline canvas ------------------------------------------------------
-   .timeline is ONLY the positioning context for the spine.
-   It has no padding, no max-width: the spine (left: 50%) and the entry
-   rows' centre gap must answer to the same box. */
+/* Missing or failed asset: labelled outline, never a broken image. */
+.building.missing{border:var(--line-width) solid var(--leader-line);display:flex;align-items:center;justify-content:center}
+.missing-label{font-size:var(--font-skyline);color:var(--ink);text-align:center;padding:0 var(--leader-text-gap);line-height:1.2;overflow:hidden}
 
-.timeline {
-  position: relative;
-}
+/* ---------- sky objects and sun ---------- */
+.bird{position:fixed;width:var(--touch-target);height:var(--touch-target);font-size:var(--font-strip-title);display:flex;align-items:center;justify-content:center}
+.bird img{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.bird.missing{border:var(--line-width) solid var(--leader-line)}
 
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: var(--line-width);
-  background-color: var(--spine);
-}
+.sun{position:fixed;top:var(--sun-inset);right:var(--sun-inset);width:var(--sun-size);height:var(--sun-size);font-size:calc(var(--sun-size) * .7);transition:opacity var(--focus-duration)}
+.has-strip .sun{visibility:hidden}
 
-.duration-line {
-  position: absolute;
-  width: var(--line-width);
-  background-color: var(--duration-line);
-}
+/* ---------- hover / focus text ---------- */
+.info{position:fixed;width:var(--hover-text-width);text-align:center;pointer-events:none;transform:translate(-50%,-100%);transition:opacity var(--focus-duration)}
+.info::after{content:"";display:block;width:var(--line-width);height:var(--len);margin:var(--leader-text-gap) auto 0;background:var(--leader-line)}
+.info[data-leader="0"]::after{display:none}
 
-.duration-line.work     { left: calc(50% - var(--layer) * var(--layer-offset)); }
-.duration-line.personal { left: calc(50% + var(--layer) * var(--layer-offset)); }
+/* ---------- strip ---------- */
+.strip{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);height:min(var(--strip-height),100%);padding:var(--strip-padding) 0;background:var(--paper);border-block:var(--line-width) solid var(--leader-line);overflow-x:auto;overflow-y:hidden;animation:in var(--strip-duration) ease-out}
+.rail{display:flex;gap:var(--strip-gap);width:max-content;height:100%;padding-right:50vw}
+.rail figure{flex:0 0 auto}
+.rail img{display:block;height:min(var(--full-height),calc(100vh - 3 * var(--strip-padding) - 2em));width:auto}
+figcaption{margin-top:var(--strip-caption-gap);font-size:var(--font-skyline);max-width:calc(var(--full-height) * 1.5)}
+.text{width:var(--strip-text-width);flex:0 0 auto;font-size:var(--font-strip-text);overflow-y:auto;text-align:left}
+.text h2{font-size:var(--font-strip-title);line-height:1.2}
+.text p{margin-top:.7em}
+.text a{display:block;color:var(--accent)}
 
-/* ---- Entry rows: ONE grid per entry --------------------------------------
-   Each entry is a full-width row, two equal columns, a gap of twice the
-   gutter whose midpoint IS the spine. The gutter distance is produced by
-   geometry — nothing computes it. */
+.close{position:fixed;right:0;top:calc(50% - min(var(--strip-height),100%) / 2);width:var(--touch-target);height:var(--touch-target);z-index:1}
 
-.timeline-entry {
-  position: absolute;                 /* top set by the JS layout; also the
-                                         anchor for the tick AND the strip */
-  left: 0;
-  right: 0;
-  pointer-events: none;               /* rows overlap across the two sides */
-  padding-bottom: var(--tile-caption-leading);  /* caption → rule */
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: calc(var(--gutter) * 2);
-}
+[hidden]{display:none!important}
 
-/* Horizontal rule under each entry: from its duration line (or the spine,
-   when it has none) out to the far end of the thumbnail. --layer is set on
-   the row by the JS. */
-.timeline-entry::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  height: var(--line-width);
-  width: calc(var(--gutter) + min(var(--thumb-width), 50% - var(--gutter))
-              - var(--layer, 0) * var(--layer-offset) + var(--line-width));
-  background-color: var(--duration-line);
-}
-
-.timeline-entry[data-side="work"]::after {
-  right: calc(50% + var(--layer, 0) * var(--layer-offset) - var(--line-width));
-}
-
-.timeline-entry[data-side="personal"]::after {
-  left: calc(50% + var(--layer, 0) * var(--layer-offset));
-}
-
-/* ---- Tile ----------------------------------------------------------------
-   The tile is a DIRECT child of the entry grid. Explicit placement —
-   never auto-placement, which would alternate regardless of data. */
-
-.tile,
-.strip { pointer-events: auto; }
-
-.tile {
-  grid-row: 1;
-  width: var(--thumb-width);
-  max-width: 100%;                    /* shrinks on narrow windows, never overflows */
-}
-
-.tile.work {
-  grid-column: 1;
-  justify-self: end;                  /* spine-facing edge = right edge */
-}
-
-.tile.personal {
-  grid-column: 2;
-  justify-self: start;                /* spine-facing edge = left edge */
-}
-
-/* Tile = thumbnail + caption beneath, one unit */
-.tile-button {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  font: inherit;
-  color: inherit;
-}
-
-.tile-thumb {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Caption: directly beneath the thumbnail, spanning its width,
-   justified to the SPINE-FACING edge — right-aligned for work,
-   left-aligned for personal — at every screen width. */
-.tile-caption {
-  display: block;
-  margin-top: var(--tile-caption-gap);
-  text-align: right;
-}
-
-.tile.personal .tile-caption {
-  text-align: left;
-}
-
-.tile-title {
-  display: block;
-  font-size: var(--font-timeline);
-  line-height: 1.2;
-  font-weight: 700;
-}
-
-.tile-year {
-  display: block;
-  margin-top: var(--tile-caption-leading);
-  font-size: var(--font-timeline);
-  line-height: 1.2;
-  font-weight: 400;
-}
-
-/* Text-only tile (milestone etc.): same width, same side, same caption
-   rules — just no image above. Never collapses, never looks broken. */
-.tile-text-only .tile-button {
-  padding: var(--tile-caption-gap) 0 0;
-}
-
-/* While a strip is open the thumbnail is visually replaced by the strip's
-   first image, which sits at the same anchor. The tile keeps its width. */
-.timeline-entry.is-open .tile-thumb { visibility: hidden; }
-
-/* ---- The open strip ------------------------------------------------------
-   Out of flow: it overlays the timeline and never changes any row's
-   height. It spans the FULL page width — the whole white canvas is the
-   panning window, and content is clipped only at the page's own edges.
-   Vertically it is centred on the tile's centreline (--strip-top, set by
-   the JS). Horizontally the JS brings the first image over the thumbnail
-   with a scroll offset, not a transform. */
-
-.strip {
-  position: absolute;
-  top: var(--strip-top, 0px);         /* centreline offset, set by JS per entry */
-  transform: translateY(-50%);        /* box centred on that line */
-  left: 0;
-  right: 0;                           /* full-width overlay, both sides */
-  z-index: 5;                         /* paints above later entries + spine */
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;              /* no scrollbar: the timeline's white
-                                         canvas reads as infinite space */
-  padding-bottom: var(--tile-caption-gap);
-  /* One solid band from the top of the images to the bottom of the captions.
-     content-box leaves the padding clear without moving the strip. */
-  background-color: var(--paper);
-  background-clip: content-box;
-}
-
-.strip::-webkit-scrollbar { display: none; }   /* Chromium/Safari */
-
-/* Work side: the SCROLLER runs right-to-left, so its rest position shows
-   the rail's right end — the first image, at the spine-facing edge. */
-.timeline-entry[data-side="work"] .strip { direction: rtl; }
-
-/* Uniform-height image rail. DOM order is side-dependent (see JS contract):
-   the FIRST image must sit at the spine-facing edge of the rail. */
-.strip-rail {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--strip-gap);
-  width: max-content;                 /* rail may exceed the window; scrolls */
-}
-
-/* Blank scroll room at both ends of the rail. The blank white reads as the
-   canvas continuing. */
-.strip-rail { padding-inline: var(--strip-pan-pad); }
-
-.strip-rail img {
-  display: block;
-  height: var(--full-height);
-  width: auto;
-  flex: none;
-}
-
-/* Text and captions read normally inside the RTL work-side scroller. */
-.timeline-entry[data-side="work"] .strip-figure,
-.timeline-entry[data-side="work"] .strip-text { direction: ltr; }
-
-.strip-figure { flex: none; }
-
-.strip-caption {
-  margin-top: var(--strip-caption-gap);
-  font-size: var(--font-timeline);
-}
-
-/* Captions and text column: right-aligned on work (career) entries,
-   left-aligned on personal ones. */
-.timeline-entry[data-side="work"] .strip-caption,
-.timeline-entry[data-side="work"] .strip-text { text-align: right; }
-
-.timeline-entry[data-side="personal"] .strip-caption,
-.timeline-entry[data-side="personal"] .strip-text { text-align: left; }
-
-/* Text column, after the first image */
-.strip-text {
-  flex: none;
-  width: var(--strip-text-width);
-  font-size: var(--font-strip-text);
-}
-
-.strip-title {
-  font-size: var(--font-strip-title);
-  line-height: 1.2;
-  margin-bottom: var(--tile-caption-leading);
-}
-
-.strip-address,
-.strip-description,
-.strip-details { margin-top: var(--tile-caption-gap); }
-
-.strip-links {
-  list-style: none;
-  margin-top: var(--tile-caption-gap);
-}
-
-.strip-links a { color: var(--accent); }
-
-/* Everything behind an open strip fades. The strip itself has a solid paper
-   background (see .strip). */
-.timeline::before,
-.duration-line,
-.tile,
-.timeline-entry::after { transition: opacity 200ms ease-out; }
-
-body.has-open-strip .timeline::before,
-body.has-open-strip .duration-line,
-body.has-open-strip .tile,
-body.has-open-strip .timeline-entry::after { opacity: var(--behind-opacity); }
-
-/* ---- Close control (✕, top right of the page) ---------------------------- */
-
-.strip-close {
-  position: fixed;
-  top: var(--strip-close-inset);
-  right: var(--strip-close-inset);
-  width: var(--tap-target);
-  height: var(--tap-target);
-  display: none;                      /* shown only while a strip is open */
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: 0;
-  font-size: var(--font-strip-title);
-  line-height: 1;
-  color: var(--ink);
-  cursor: pointer;
-  z-index: 10;
-}
-
-body.has-open-strip .strip-close { display: flex; }
-
-/* ---- Fetch-failure message ------------------------------------------------ */
-
-.data-error {
-  padding: var(--entry-gap) var(--gutter);
-  font-size: var(--font-timeline);
-}
-
-/* ---- Motion: the only animation on the site ------------------------------
-   Animates `translate`, NOT `transform` — transform carries the
-   centring translateY(-50%) and must never be overwritten. */
-
-.strip,
-.timeline-entry.is-open .strip {
-  animation: strip-in 200ms ease-out;
-}
-
-@keyframes strip-in {
-  from { opacity: 0; translate: 0 4px; }
-  to   { opacity: 1; translate: 0 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
+@keyframes in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

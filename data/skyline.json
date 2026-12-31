@@ -1,0 +1,207 @@
+[
+  {
+    "slug": "playground",
+    "title": "Backyard Playground",
+    "year": "2026",
+    "sortDate": "2026-06-01",
+    "type": "sky"
+  },
+  {
+    "slug": "dingly",
+    "title": "Dingly App",
+    "year": "2025",
+    "sortDate": "2025-01-01",
+    "type": "sky"
+  },
+  {
+    "slug": "areapp",
+    "title": "ARE 5.0 Study App",
+    "year": "2025",
+    "sortDate": "2024-10-01",
+    "type": "sky"
+  },
+  {
+    "slug": "ah",
+    "title": "Arbor House",
+    "year": "2023-2026",
+    "sortDate": "2023-01-01",
+    "type": "building",
+    "built": true,
+    "asset": "assets/img/thumbs/ah.webp",
+    "scale": 50,
+    "gapAfter": 0
+  },
+  {
+    "slug": "elmwood",
+    "title": "Home Renovation",
+    "year": "2021",
+    "sortDate": "2021-06-01",
+    "type": "sky",
+    "built": true
+  },
+  {
+    "slug": "fulbrix",
+    "title": "Fulbrix",
+    "year": "2020-2023",
+    "sortDate": "2020-01-01",
+    "type": "building",
+    "built": true,
+    "asset": "assets/img/thumbs/fulbrix.webp",
+    "scale": 120,
+    "gapAfter": -20
+  },
+  {
+    "slug": "parkline",
+    "title": "Parkline Chicago",
+    "year": "2019 - 2021",
+    "sortDate": "2019-03-01",
+    "type": "building",
+    "built": true,
+    "asset": "assets/img/thumbs/parkline.webp",
+    "scale": 100,
+    "gapAfter": -30
+  },
+  {
+    "slug": "tribune",
+    "title": "Tribune Tower Redevelopment",
+    "year": "2016 - 2019",
+    "sortDate": "2016-02-01",
+    "type": "building",
+    "built": true,
+    "asset": "assets/img/thumbs/tribune.webp",
+    "scale": 170,
+    "gapAfter": -100
+  },
+  {
+    "slug": "butler",
+    "title": "Butler University Irvington House",
+    "year": "2015 - 2016",
+    "sortDate": "2015-12-01",
+    "type": "building",
+    "built": true,
+    "asset": "assets/img/thumbs/butler.webp",
+    "scale": 40,
+    "gapAfter": -80
+  },
+  {
+    "slug": "kanecounty",
+    "title": "Kane County Building Assessments",
+    "year": "2014 - 2015",
+    "sortDate": "2014-08-28",
+    "type": "sky",
+    "built": true,
+    "asset": ""
+  },
+  {
+    "slug": "ford",
+    "title": "Hennessy's Riverview Ford",
+    "year": "2013 - 2014",
+    "sortDate": "2013-08-28",
+    "type": "building",
+    "built": true,
+    "asset": "assets/img/thumbs/ford.webp",
+    "scale": 20,
+    "gapAfter": 0
+  },
+  {
+    "slug": "foxpaws",
+    "title": "Fox Paws - Music",
+    "year": "2011",
+    "sortDate": "2011-09-01",
+    "type": "sky"
+  },
+  {
+    "slug": "apl",
+    "title": "Aurora Public Library",
+    "year": "2011 - 2013",
+    "sortDate": "2011-08-28",
+    "type": "building",
+    "built": true,
+    "asset": "assets/img/thumbs/apl.webp",
+    "scale": 40,
+    "gapAfter": 0
+  },
+  {
+    "slug": "aquaponics",
+    "title": "IIT Projects - Aquaponics",
+    "year": "2008 - 2010",
+    "sortDate": "2008-08-21",
+    "type": "sky"
+  },
+  {
+    "slug": "house",
+    "title": "High School Architecture Class - Design Competition Winner",
+    "year": "2004 (designed) - 2005 (built)",
+    "sortDate": "2004-08-28",
+    "openable": false,
+    "type": "building",
+    "built": true,
+    "asset": "assets/img/thumbs/house.webp",
+    "scale": 20,
+    "gapAfter": -10
+  },
+  {
+    "slug": "caulkin",
+    "title": "Caulkin - Music",
+    "year": "2004 - 2005",
+    "sortDate": "2004-06-01",
+    "type": "sky"
+  },
+
+{
+    "_note": "unrealized projects start here",
+    "slug": "1200",
+    "title": "1200 W Carroll",
+    "year": "2024-2026",
+    "sortDate": "2025-06-01",
+    "type": "building",
+    "built": false,
+    "asset": "assets/img/thumbs/1200.webp",
+    "scale": 150,
+    "gapAfter": 0
+  },
+  {
+    "slug": "morgan",
+    "title": "210 Morgan, Chicago",
+    "year": "2024",
+    "sortDate": "2024-03-01",
+    "type": "building",
+    "built": false,
+    "asset": "assets/img/thumbs/morgan.webp",
+    "scale": 100,
+    "gapAfter": -24
+  },
+  {    
+    "slug": "tempe",
+    "title": "Tempe, Arizona",
+    "year": "2023",
+    "sortDate": "2023-03-01",
+    "type": "building",
+    "built": false,
+    "asset": "assets/img/thumbs/tempe.webp",
+    "scale": 120,
+    "gapAfter": 0
+  },
+  {    
+    "slug": "jacksonville",
+    "title": "Jacksonville, Florida",
+    "year": "2023",
+    "sortDate": "2023-05-01",
+    "type": "building",
+    "built": false,
+    "asset": "assets/img/thumbs/jacksonville.webp",
+    "scale": 150,
+    "gapAfter": -24
+  },
+  {    
+    "slug": "carpenter",
+    "title": "370 N Carpenter, Chicago",
+    "year": "2021",
+    "sortDate": "2021-05-01",
+    "type": "building",
+    "built": false,
+    "asset": "assets/img/thumbs/carpenter.webp",
+    "scale": 150,
+    "gapAfter": -24
+  }
+]
