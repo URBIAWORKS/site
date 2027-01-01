@@ -1,0 +1,36 @@
+{
+  "slug": "tempe",
+  "title": "Tempe Apartments",
+  "address": "4 E. University Drive. Tempe, FL",
+  "fields": [
+    {"label": "Client", "text": "TRMC (affiliate to TRA)"},
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "My Role", "text": "Senior Architect"},
+    {"text": "Tempe is a proposed 450-unit apartment building on a prominent corner beside the University of Arizona, and it was deliberately not a dormitory. The program was scaled down — smaller apartments, in greater number — to serve students who want a lease and a front door rather than a residence hall bed, which lets one building house a population that a conventional unit mix would push out of the market. The building stayed under 300 feet. That height was the limit that mattered. The site sits in Tempe's historic district, and the city ultimately would not allow a project of this size, holding the proposal to the district's height requirements. The scheme as submitted exceeded them. It is presented here as unbuilt work: a design that answered the site and the market, and was stopped by a rule about how tall the neighborhood was allowed to become."
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/tempe_01.webp",
+      "caption": "View looking northeast at corner of University and Mill"
+    },
+    {
+      "src": "assets/img/full/tempe_04.webp",
+      "caption": "Context elevation diagram showing adjacent building elevations"
+    },
+    {
+      "src": "assets/img/full/tempe_02.webp",
+      "caption": "View looking down historic district, looking southeast"
+    },
+    {
+      "src": "assets/img/full/tempe_03.webp",
+      "caption": "View looking down historic district, looking north"
+    }
+  ],
+  "links": [
+    {
+      "label": "",
+      "url": ""
+    }
+  ]
+}

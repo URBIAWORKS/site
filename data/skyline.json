@@ -32,8 +32,8 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/ah.webp",
-    "scale": 400,
-    "horizPos": -5000,
+    "scale": 500,
+    "horizPos": -6000,
     "layer": 3
   },
   {
@@ -53,7 +53,7 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/fulbrix.webp",
-    "scale": 800,
+    "scale": 1000,
     "horizPos": -3000,
     "layer": 2
   },
@@ -65,7 +65,7 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/parkline.webp",
-    "scale": 800,
+    "scale": 900,
     "horizPos": -8500,
     "layer": 0
   },
@@ -92,7 +92,7 @@
     "built": true,
     "asset": "assets/img/thumbs/butler.webp",
     "scale": 350,
-    "horizPos": 3800,
+    "horizPos": 4200,
     "layer": 5,
     "textX": -110,
     "textY": -200
@@ -117,7 +117,7 @@
     "scale": 120,
     "horizPos": 11800,
     "layer": 6,
-    "textX": 0,
+    "textX": 10,
     "textY": -100
   },
   {
@@ -150,8 +150,8 @@
   },
   {
     "slug": "house",
-    "title": "High School Architecture Class - Design Competition Winner",
-    "year": "2004 (designed) - 2005 (built)",
+    "title": "House in La Fox, IL",
+    "year": "2004 - 2005",
     "sortDate": "2004-08-28",
     "type": "building",
     "built": true,
@@ -183,8 +183,9 @@
     "asset": "assets/img/thumbs/1200.webp",
     "scale": 1100,
     "horizPos": -800,
-    "openable": false,
-    "layer":1
+    "layer":1,
+    "textX": -30,
+    "textY": 20
   },
   {
     "slug": "morgan",
@@ -196,7 +197,6 @@
     "asset": "assets/img/thumbs/morgan.webp",
     "scale": 600,
     "horizPos": -400,
-    "openable": false,
     "layer":2
   },
   {    
@@ -208,8 +208,7 @@
     "built": false,
     "asset": "assets/img/thumbs/tempe.webp",
     "scale": 800,
-    "horizPos": -24,
-    "openable": false
+    "horizPos": -24
   },
   {    
     "slug": "jacksonville",
@@ -221,7 +220,8 @@
     "asset": "assets/img/thumbs/jacksonville.webp",
     "scale": 1000,
     "horizPos": -24,
-    "openable": false
+    "textX": 70,
+    "textY": 0
   },
   {    
     "slug": "carpenter",
@@ -232,8 +232,7 @@
     "built": false,
     "asset": "assets/img/thumbs/carpenter.webp",
     "scale": 600,
-    "horizPos": 0,
-    "openable": false
+    "horizPos": 0
   },
   {    
     "slug": "tribuneeast",
@@ -244,7 +243,8 @@
     "built": false,
     "asset": "assets/img/thumbs/tribuneeast.webp",
     "scale": 1600,
-    "horizPos": 6400,
-    "openable": false
+    "horizPos": 7420,
+    "textX": 20,
+    "textY": 20
   }
 ]

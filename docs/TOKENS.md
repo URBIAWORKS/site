@@ -14,6 +14,7 @@ All new values are **[ASSUMPTION]** starting points, to be tuned in the browser.
 | `--edge-padding` | `48px` | Minimum space at the left and right of the window. |
 | `--base-height` | `600px` | Height of a building at `scale` 100, before fitting to the window. |
 | `--sky-clearance` | `160px` | Minimum space between the window top and the tallest building. |
+| `--mobile-building-height` | `.5` | Touch screens: tallest building as a share of window height. |
 | `--line-width` | `1px` | Ground line, leader line, strip rules. |
 
 ## Hover text and sky

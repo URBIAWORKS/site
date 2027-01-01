@@ -1,0 +1,60 @@
+{
+  "slug": "carpenter",
+  "title": "370 N Carpenter",
+  "address": "370 N Carpenter St. Chicago, IL",
+  "fields": [
+    {"label": "Client", "text": "TRMC (affiliate to TRA)"},
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "My Role", "text": "Senior Architect"},
+    {"text": "370 N Carpenter was a proposed 29-story, 385-unit apartment tower with street-level retail at the north end of Fulton Market. The massing is faceted and stepped with landscaped terraces, with amenities on the 4th floor and a roof terrace at the 29th; the terraces double as planted stormwater detention. It was never built. The Department of Planning and Development held that the height exceeded what they would allow, though comparable towers nearby reach similar heights, and with the proforma unable to support a smaller building there was no version the city and the numbers would both accept."
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/carpenter_01.webp",
+      "caption": "View looking west"
+    },
+    {
+      "src": "assets/img/full/carpenterdetail_01.webp",
+      "caption": "Massing diagram"
+    },
+    {
+      "src": "assets/img/full/carpenterdetail_02.webp",
+      "caption": "Podium massing at sidewalkk"
+    },
+    {
+      "src": "assets/img/full/carpenter_02.webp",
+      "caption": "Residential entry"
+    },
+    {
+      "src": "assets/img/full/carpenterdetail_03.webp",
+      "caption": "Height contet diagram showing building heights lowering towards the north"
+    },
+    {
+      "src": "assets/img/full/carpenter_03.webp",
+      "caption": "View looking northwest"
+    },
+    {
+      "src": "assets/img/full/carpenter_04.webp",
+      "caption": "Retail double-height space"
+    },
+    {
+      "src": "assets/img/full/carpenterdetail_04.webp",
+      "caption": "Residential lobby corner"
+    },
+    {
+      "src": "assets/img/full/carpenterdetail_05.webp",
+      "caption": "Retail corner with mini-park"
+    },
+    {
+      "src": "assets/img/full/carpenterdetail_06.webp",
+      "caption": "Typical tower articulation"
+    }
+  ],
+  "links": [
+    {
+      "label": "",
+      "url": ""
+    }
+  ]
+}

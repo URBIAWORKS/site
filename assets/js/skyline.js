@@ -5,6 +5,9 @@
   var items = [], stage, flipper, ground, info, sun;
   var strip = null, stripClose = null, open = null, night = false;
   var f = 1;
+  /* Touch screens: bigger buildings, dragged left and right. */
+  var touchScreen = matchMedia('(pointer: coarse)');
+  var panX = 0, panLimit = { day: 0, night: 0 }, dragStart = null, dragged = false;
   var hashPushedByUs = false, missing = [];
   var disarm = null;   /* releases the sky object waiting for its second tap */
 
@@ -71,6 +74,13 @@
       : it.h / 2;
   }
 
+  function pan(x) {
+    var limit = night ? panLimit.night : panLimit.day;
+    panX = Math.max(-limit, Math.min(limit, x));
+    flipper.style.left = panX + 'px';
+    flipper.style.right = -panX + 'px';
+  }
+
   function layout() {
     var W = innerWidth;
     var gy = innerHeight * token('--ground-position') / 100;
@@ -100,13 +110,24 @@
     f = Math.min(1, (W - 2 * pad) / wide,
       (gy - gl - token('--sky-clearance')) / tall);
 
+    /* On touch screens the tallest building takes a set share of the window
+       height, even if the row then runs off both sides. */
+    if (touchScreen.matches) {
+      f = innerHeight * token('--mobile-building-height', 0.5) / tall;
+    }
+
     var k = f;
 
     /* The flipper's origin is the building baseline: the top of the line. */
     flipper.style.top = (gy - gl) + 'px';
     ground.style.top = (gy - gl) + 'px';
 
+    panLimit = { day: 0, night: 0 };
     rows.forEach(function (row) {
+      if (row.list.length && touchScreen.matches) {
+        var over = (row.total * k - W) / 2;
+        panLimit[row.list[0].e.built ? 'day' : 'night'] = over > 0 ? over + pad : 0;
+      }
       var left = (W - row.total * k) / 2;
       row.list.forEach(function (i) {
         var s = i.node.style;
@@ -117,6 +138,7 @@
       });
     });
 
+    pan(panX);
     placeSky();
     info.hidden = true;
   }
@@ -148,6 +170,7 @@
   function setNight(on, animate) {
     if (on === night && animate) return;
     night = on;
+    pan(panX);
     info.hidden = true;
     if (items.length) layout();
 
@@ -477,7 +500,7 @@
       '<feComponentTransfer in="SourceAlpha" result="solid">' +
       '<feFuncA type="discrete" tableValues="0 0 1 1 1"/></feComponentTransfer>' +
       /* Blur, then sharpen the alpha: a smooth, rounded line. */
-      '<feGaussianBlur in="solid" stdDeviation="1"/>' +
+      '<feGaussianBlur in="solid" stdDeviation="3"/>' +
       '<feComponentTransfer><feFuncA type="linear" slope="8" intercept="-0.8"/></feComponentTransfer>' +
       '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>' +
       '</filter></svg>');
@@ -555,6 +578,28 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { goClose(); return; }
     });
+
+    /* Drag to pan. A drag must not also count as a tap. */
+    stage.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary) return;
+      dragged = false;
+      if (touchScreen.matches && !stage.closest('.has-strip')) {
+        dragStart = { x: e.clientX, pan: panX };
+      }
+    });
+    addEventListener('pointermove', function (e) {
+      if (!dragStart || !e.isPrimary) return;
+      var dx = e.clientX - dragStart.x;
+      if (Math.abs(dx) > 8) dragged = true;
+      if (dragged) { info.hidden = true; pan(dragStart.pan + dx); }
+    });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      addEventListener(type, function () { dragStart = null; });
+    });
+    stage.addEventListener('click', function (e) {
+      if (dragged && e.detail) e.stopPropagation();
+      dragged = false;
+    }, true);
 
     /* Stop trackpad pinch and Ctrl + wheel from zooming the page. */
     stage.addEventListener('wheel', function (e) {

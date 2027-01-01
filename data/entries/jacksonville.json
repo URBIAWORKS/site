@@ -1,0 +1,42 @@
+{
+  "slug": "jacksonville",
+  "title": "Prudential Drive Development",
+  "address": "Jacksonville, FL",
+  "fields": [
+    {"label": "Owner", "text": "Bradford Allen"},
+    {"label": "Co-Developer", "text": "TRMC (affiliate to TRA)"},
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "My Role", "text": "Senior Architect"},
+    {"text": "Our office was tasked with conceptual studies of a site in Jacksonville, FL. The studies involved testing various concepts in proforma form and general building massing."
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/jacksonville_01.webp",
+      "caption": "View looking north through both residential towers"
+    },
+    {
+      "src": "assets/img/full/jacksonville_05.webp",
+      "caption": "Site location diagram"
+    },
+    {
+      "src": "assets/img/full/jacksonville_04.webp",
+      "caption": "Site location looking north"
+    },
+    {
+      "src": "assets/img/full/jacksonville_02.webp",
+      "caption": "View looking north"
+    },
+
+    {
+      "src": "assets/img/full/jacksonville_03.webp",
+      "caption": "View looking south with hotel on right side"
+    }
+  ],
+  "links": [
+    {
+      "label": "",
+      "url": ""
+    }
+  ]
+}

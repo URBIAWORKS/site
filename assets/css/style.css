@@ -7,7 +7,10 @@
   --edge-padding:48px;
   --base-height:600px;
   --sky-clearance:160px;
+  --mobile-building-height:.5;
   --line-width:1px;
+  --night-grayscale:.75;
+  --night-invert:0;
 
   /* Hover text and sky */
   --leader-length:120px;
@@ -44,7 +47,7 @@
   --behind-opacity:.5;
 
   /* Night view */
-  --night-sky:#05070f;
+  --night-sky:#040108e1;
   --night-ink:#e8e8e8;
   --night-leader-line:rgba(255,255,255,.3);
   --night-ground-line:#3a4052;
@@ -152,3 +155,5 @@ body.night::after{content:"Unbuilt Projects";position:fixed;left:0;right:0;botto
 .night .info::after{background:var(--night-leader-line)}
 .night .ground{background:var(--night-ground-line)}
 .night .building:focus-visible,.night .bird:focus-visible,.night .sun:focus-visible{outline-color:var(--night-ink)}
+.building.unbuilt img{
+  filter:url(#outline) grayscale(var(--night-grayscale)) invert(var(--night-invert));}

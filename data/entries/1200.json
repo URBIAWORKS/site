@@ -1,0 +1,72 @@
+{
+  "slug": "1200",
+  "title": "1200 W Carroll",
+  "address": "1200 W Carroll Ave. Chicago, IL",
+  "fields": [
+    {"label": "Client", "text": "TRMC (affiliate to TRA)"},
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "Structural Engineer", "text": "Thornton Tomasetti"},
+    {"label": "Civil Engineer", "text": "V3 Companies"},
+    {"label": "General Contractor", "text": "Clark Construction"},
+    {"label": "My Role", "text": "Senior Architect / Development Partner"},
+    {"text": "1200 W Carroll is a 30-story, 397-apartment residential tower in Chicago totalling about 500,000 square feet. I worked on the project as both senior architect and development partner. On the development side that meant acquiring the land, building the proforma and raising capital; on the architectural side, supervising our staff through the Planned Development and permit drawing sets, with the proforma and the drawing sets reviewed in the same room. I attended the meetings with neighbourhood groups, the alderman, city council, lenders and equity partners. That dual role extended past finance commitee and plan examiner meetings to ongoing conversations with our General Contractor and sub contractors to hone in on the cost of the work throughout the process."
+    },
+    {"label": "Status", "text": "Pre-Construction"}
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/1200_01.webp",
+      "caption": "View looking northwest over new open space"
+    },
+    {
+      "src": "assets/img/full/1200detail_07.webp",
+      "caption": "Local developments and massing comparison"
+    },
+    {
+      "src": "assets/img/full/1200detail_06.webp",
+      "caption": "Contextual massing elevation"
+    },
+    {
+      "src": "assets/img/full/1200detail_05.webp",
+      "caption": "Facade articulation study"
+    },
+    {
+      "src": "assets/img/full/1200_02.webp",
+      "caption": "Open space use - Farmer's Market"
+    },
+    {
+      "src": "assets/img/full/1200detail_01.webp",
+      "caption": "Construction documents south elevation"
+    },
+    {
+      "src": "assets/img/full/1200_03.webp",
+      "caption": "Open space use - Movie Night"
+    },
+    {
+      "src": "assets/img/full/1200detail_08.webp",
+      "caption": "Residential entry at south façade"
+    },
+    {
+      "src": "assets/img/full/1200detail_09.webp",
+      "caption": "East retail overlooking open space"
+    },
+    {
+      "src": "assets/img/full/1200detail_10.webp",
+      "caption": "Typical tower exteriors"
+    },
+    {
+      "src": "assets/img/full/1200detail_03.webp",
+      "caption": "Thermal break detail at residential balcony"
+    },
+    {
+      "src": "assets/img/full/1200detail_02.webp",
+      "caption": "Typical apartment floor plan"
+    }
+  ],
+  "links": [
+    {
+      "label": "TRA Project website",
+      "url": "https://www.roszak.com/#/1200-w-carroll/"
+    }
+  ]
+}

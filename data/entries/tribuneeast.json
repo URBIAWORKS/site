@@ -1,0 +1,35 @@
+{
+  "slug": "tribuneeast",
+  "title": "Tribune Tower East Parcel - Private RFP",
+  "address": "Chicago, IL",
+  "fields": [
+    {"label": "Client", "text": "CIM Group, Golub & Co."},
+    {"label": "Architect", "text": "Solomon Cordwell Buenz (SCB)"},
+    {"label": "My Role", "text": "Architectural Production Staff"},
+    {"text": "The owner of Tribune Tower also controls the parcel directly east of the building, and invited a shortlist of firms to submit a private RFP for it. SCB's proposal placed a supertall skyscraper on that site — apartments, a hotel and event space stacked in one tower — designed to sit alongside the restored landmark rather than compete with it at street level. The lower level connects to the lower-level streets in the same manner as the earlier Tribune Tower conversion on the neighbouring block, so the two addresses read as one piece of city. Work was submitted as a bound presentation book; my role was on the production staff, developing the diagrams, floor plans and sections."
+    },
+    {"label": "", "text": ""}
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/tribuneeast_03.webp",
+      "caption": "View looking west from Lake Michigan"
+    },
+    {
+      "src": "assets/img/full/tribuneeast_04.webp",
+      "caption": "Site plan showing the east parcel in red boundary 'Sub-Area B'"
+    },
+    {
+      "src": "assets/img/full/tribuneeast_05.webp",
+      "caption": "First floor plan showing the east parcel plan alongside Tribune Tower"
+    },
+    {
+      "src": "assets/img/full/tribuneeast_06.webp",
+      "caption": "Lower level floor plan showing the east parcel plan alongside Tribune Tower"
+    },
+    {
+      "src": "assets/img/full/tribuneeast_02.webp",
+      "caption": "Model by SCB"
+    }
+  ]
+}

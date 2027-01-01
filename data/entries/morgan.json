@@ -1,0 +1,43 @@
+{
+  "slug": "morgan",
+  "title": "210 N Morgan",
+  "address": "210 N Morgan St. Chicago, IL",
+  "fields": [
+    {"label": "Client", "text": "TRMC (affiliate to TRA)"},
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "Structural Engineer", "text": "Thornton Tomasetti"},
+    {"label": "General Contractor", "text": "Clark Construction"},
+    {"label": "My Role", "text": "Senior Architect"},
+    {"text": "210 Morgan is a proposed 27-story apartment tower in the heart of Chicago's Fulton Market. The site is the project's whole story: a small parcel with a single street frontage, hemmed in by an alley on either side. The floor plate is capped by what the lot will hold, which makes the units, parking, construction sequence and tower-crane logistics harder to realize than the drawing alone suggests. We worked with the city to approve minor changes to the existing Planned Development, arguing the case as a small, contained revision. The proposal would have delivered residential above ground-floor retail, with the tower's tight footprint and shared alley access handled within the parameters the original PD had set."
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/morgan_01.webp",
+      "caption": "View looking south overlooking Morgan Street"
+    },
+    {
+      "src": "assets/img/full/morgan_04.webp",
+      "caption": "Massing diagram"
+    },
+    {
+      "src": "assets/img/full/morgan_02.webp",
+      "caption": "Morgan Street frontage at podium"
+    },
+    {
+      "src": "assets/img/full/morgan_03.webp",
+      "caption": "View looking east towards city"
+    },
+
+    {
+      "src": "assets/img/full/morgan_05.webp",
+      "caption": "First floor and site plan showing tight site constraints"
+    }
+  ],
+  "links": [
+    {
+      "label": "",
+      "url": ""
+    }
+  ]
+}
