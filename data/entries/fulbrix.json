@@ -3,8 +3,9 @@
   "title": "Fulbrix",
   "address": "160 N Elizabeth St. Chicago, IL",
   "fields": [
-    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
     {"label": "Client", "text": "TRMC (affiliate to TRA)"},
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "Structural Engineer", "text": "Rockey Structures"},
     {"label": "General Contractor", "text": "Clark Construction"},
     {"label": "My Role", "text": "Project Architect"},
     {"text": "New 27-story apartment tower in Chicago's Fulton Market, at Randolph and Elizabeth. 430,000 SF, 365 apartments with 20% affordable."
@@ -39,6 +40,10 @@
     {
       "src": "assets/img/full/fulbrixdetail_01.webp",
       "caption": "Facade language"
+    },
+    {
+      "src": "assets/img/full/fulbrix_11.webp",
+      "caption": "Column reinforcement, rebar and post-tensioned cables with stud rails"
     },
     {
       "src": "assets/img/full/fulbrix_05.webp",

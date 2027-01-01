@@ -12,11 +12,9 @@ All new values are **[ASSUMPTION]** starting points, to be tuned in the browser.
 | `--ground-line-width` | `6px` | Thickness of the ground line. **[ASSUMPTION]** |
 | `--building-gap` | `24px` | Default gap; `gapAfter` in `skyline.json` overrides it. |
 | `--edge-padding` | `48px` | Minimum space at the left and right of the window. |
-| `--max-zoom` | `4` | Upper zoom limit, relative to the fitted view. |
 | `--base-height` | `600px` | Height of a building at `scale` 100, before fitting to the window. |
 | `--sky-clearance` | `160px` | Minimum space between the window top and the tallest building. |
 | `--line-width` | `1px` | Ground line, leader line, strip rules. |
-| `--pan-step` | `40px` | Distance moved by one arrow-key pan. **[ASSUMPTION]** |
 
 ## Hover text and sky
 | Token | Value | Used for |
@@ -27,6 +25,8 @@ All new values are **[ASSUMPTION]** starting points, to be tuned in the browser.
 | `--sun-size` | `44px` | Sun and moon. |
 | `--sun-inset` | `32px` | Sun's distance from the top and right edges. |
 | `--touch-target` | `44px` | Minimum interactive size. |
+| `--tap-padding` | `12px` | Extra invisible tap area around sky objects on touch screens. |
+| `--tap-window` | `2000ms` | Time allowed for the second tap on a sky object. |
 | `--hover-scale` | `1.05` | Growth factor of the hovered building. **[ASSUMPTION]** |
 
 ## Strip
@@ -57,6 +57,16 @@ All new values are **[ASSUMPTION]** starting points, to be tuned in the browser.
 | `--leader-line` | `rgba(0,0,0,.18)` | Leader line, strip rules, missing-asset outline. |
 | `--behind-opacity` | `.5` | Skyline behind an open strip. |
 | `--accent` | unset (uses `--ink`) | Reserved. |
+
+## Night view
+| Token | Value | Used for |
+|---|---|---|
+| `--night-sky` | `#05070f` | Background while the moon is showing. |
+| `--night-ink` | `#e8e8e8` | Hover text, moon, sky objects and focus outlines at night. |
+| `--night-leader-line` | `rgba(255,255,255,.3)` | Hover line at night. |
+| `--night-ground-line` | `#3a4052` | Ground line at night. |
+| `--ground-label` | `#ffffffb4` | Text on the ground line, day and night. |
+| `--ground-label-size` | `11px` | Size of the text on the ground line. |
 
 ## Motion
 | Token | Value | Used for |

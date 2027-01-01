@@ -5,7 +5,8 @@
     "year": "2026",
     "sortDate": "2026-06-01",
     "type": "sky",
-    "icon": "︾"
+    "icon": "︾",
+    "openable": false
   },
   {
     "slug": "dingly",
@@ -26,13 +27,14 @@
   {
     "slug": "ah",
     "title": "Arbor House",
-    "year": "2023-2026",
+    "year": "2023 - 2026",
     "sortDate": "2023-01-01",
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/ah.webp",
-    "scale": 80,
-    "gapAfter": 0
+    "scale": 400,
+    "horizPos": -5000,
+    "layer": 3
   },
   {
     "slug": "elmwood",
@@ -40,18 +42,20 @@
     "year": "2021",
     "sortDate": "2021-06-01",
     "type": "sky",
-    "built": true
+    "built": true,
+    "openable": false
   },
   {
     "slug": "fulbrix",
     "title": "Fulbrix",
-    "year": "2020-2023",
+    "year": "2020 - 2023",
     "sortDate": "2020-01-01",
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/fulbrix.webp",
-    "scale": 180,
-    "gapAfter": -100
+    "scale": 800,
+    "horizPos": -3000,
+    "layer": 2
   },
   {
     "slug": "parkline",
@@ -61,19 +65,23 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/parkline.webp",
-    "scale": 180,
-    "gapAfter": -30
+    "scale": 800,
+    "horizPos": -8500,
+    "layer": 0
   },
   {
     "slug": "tribune",
-    "title": "Tribune Tower Redevelopment",
+    "title": "Tribune Tower Conversion",
     "year": "2016 - 2019",
     "sortDate": "2016-02-01",
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/tribune.webp",
-    "scale": 250,
-    "gapAfter": -100
+    "scale": 1250,
+    "horizPos": 0,
+    "layer": 1,
+    "textX": 0,
+    "textY": 20
   },
   {
     "slug": "butler",
@@ -83,8 +91,11 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/butler.webp",
-    "scale": 70,
-    "gapAfter": -80
+    "scale": 350,
+    "horizPos": 3800,
+    "layer": 5,
+    "textX": -110,
+    "textY": -200
   },
   {
     "slug": "kanecounty",
@@ -103,8 +114,11 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/ford.webp",
-    "scale": 20,
-    "gapAfter": -20
+    "scale": 120,
+    "horizPos": 11800,
+    "layer": 6,
+    "textX": 0,
+    "textY": -100
   },
   {
     "slug": "foxpaws",
@@ -122,27 +136,31 @@
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/apl.webp",
-    "scale": 60,
-    "gapAfter": -50
+    "scale": 250,
+    "horizPos": 7200,
+    "layer": 3
   },
   {
     "slug": "aquaponics",
     "title": "IIT Projects - Aquaponics",
     "year": "2008 - 2010",
     "sortDate": "2008-08-21",
-    "type": "sky"
+    "type": "sky",
+    "openable": false
   },
   {
     "slug": "house",
     "title": "High School Architecture Class - Design Competition Winner",
     "year": "2004 (designed) - 2005 (built)",
     "sortDate": "2004-08-28",
-    "openable": false,
     "type": "building",
     "built": true,
     "asset": "assets/img/thumbs/house.webp",
-    "scale": 40,
-    "gapAfter": -10
+    "scale": 130,
+    "horizPos": 13000,
+    "layer":8,
+    "textX": 0,
+    "textY": -300
   },
   {
     "slug": "caulkin",
@@ -153,17 +171,20 @@
     "icon": "☁"
   },
 
+
 {
     "_note": "unrealized projects start here",
     "slug": "1200",
     "title": "1200 W Carroll",
-    "year": "2024-2026",
+    "year": "2024 - 2026",
     "sortDate": "2025-06-01",
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/1200.webp",
-    "scale": 200,
-    "gapAfter": 0
+    "scale": 1100,
+    "horizPos": -800,
+    "openable": false,
+    "layer":1
   },
   {
     "slug": "morgan",
@@ -173,8 +194,10 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/morgan.webp",
-    "scale": 170,
-    "gapAfter": -24
+    "scale": 600,
+    "horizPos": -400,
+    "openable": false,
+    "layer":2
   },
   {    
     "slug": "tempe",
@@ -184,8 +207,9 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/tempe.webp",
-    "scale": 170,
-    "gapAfter": 0
+    "scale": 800,
+    "horizPos": -24,
+    "openable": false
   },
   {    
     "slug": "jacksonville",
@@ -195,8 +219,9 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/jacksonville.webp",
-    "scale": 190,
-    "gapAfter": -24
+    "scale": 1000,
+    "horizPos": -24,
+    "openable": false
   },
   {    
     "slug": "carpenter",
@@ -206,7 +231,20 @@
     "type": "building",
     "built": false,
     "asset": "assets/img/thumbs/carpenter.webp",
-    "scale": 190,
-    "gapAfter": -24
+    "scale": 600,
+    "horizPos": 0,
+    "openable": false
+  },
+  {    
+    "slug": "tribuneeast",
+    "title": "Chicago Tribune East Parcel",
+    "year": "2018",
+    "sortDate": "2018-05-01",
+    "type": "building",
+    "built": false,
+    "asset": "assets/img/thumbs/tribuneeast.webp",
+    "scale": 1600,
+    "horizPos": 6400,
+    "openable": false
   }
 ]

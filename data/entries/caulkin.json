@@ -8,10 +8,14 @@
     "personal"
   ],
   "fields": [
-    {"label": "Recording Studio", "text": "Gremlen Studios, Aurora IL"},
-    {"label": "Instruments", "text": "Ibanez SA Series Electric Guitar"},
+    {"label": "Vocals", "text": "Chris Geick"},
+    {"label": "Guitar", "text": "Adrien Binet"},
+    {"label": "Guitar", "text": "Kyle Guilford"},
+    {"label": "Bass", "text": "Alex Kriegsmann"},
+    {"label": "Drums", "text": "Ben Karas"},
     {"text": "Caulkin was our post-hardcore band in high school. We played shows throughout the western suburbs and recorded songs for an EP, but some of us left for college before we could finish it. \"Sweet Dreams\" is the only song we completed."
-    }
+    },
+    {"label": "Recording Studio", "text": "Gremlen Studios, Aurora IL"}
   ],
   "images": [
     {

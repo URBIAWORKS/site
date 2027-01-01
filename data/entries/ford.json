@@ -1,0 +1,33 @@
+{
+  "slug": "ford",
+  "title": "Hennesy's River View Ford",
+  "address": "Oswego, IL",
+  "fields": [
+    {"label": "Client", "text": "Hennesy's River View Ford"},
+    {"label": "Branding Design", "text": "Ford Motor Company"},
+    {"label": "Architect and Engineering", "text": "Cordogan, Clark & Associates (CCA)"},
+    {"label": "My Role", "text": "Project Architect"},
+    {"text": "River View Ford underwent a branding update as a pilot program to Ford's new branding guidelines. The façade was renovated per new Ford guidelines while the interior was renovated and a new car wash extension was added to the building. The renovation also included new roofing and parking lot."
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/ford_01.webp",
+      "caption": "New entrance Rendering"
+    },
+    {
+      "src": "assets/img/full/ford_02.webp",
+      "caption": "Elevation drawing with new entrance on left and new car wash 'Quick Lane' addition on right"
+    },
+    {
+      "src": "assets/img/full/ford_03.webp",
+      "caption": "New entrance"
+    }
+  ],
+  "links": [
+    {
+      "label": "",
+      "url": ""
+    }
+  ]
+}

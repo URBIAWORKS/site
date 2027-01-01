@@ -1,0 +1,114 @@
+{
+  "slug": "tribune",
+  "title": "Tribune Tower Conversion",
+  "address": "Chicago, IL",
+  "fields": [
+    {"label": "Client", "text": "CIM Group, Golub & Co."},
+    {"label": "Architect", "text": "Solomon Cordwell Buenz (SCB)"},
+    {"label": "Structural Engineer", "text": "TGRWA"},
+    {"label": "MEP Engineer", "text": "Elara Engineering"},
+    {"label": "Historic Preservation", "text": "Vinci Hamp Architects"},
+    {"label": "Façade Restoration Engineer", "text": "Klein & Hoffman"},
+    {"label": "Vertical Transportation", "text": "Jenkins & Huntington"},
+    {"label": "Exterior Enclosure Consultant", "text": "WJE"},
+    {"label": "Interior Design", "text": "The Gettys Group"},
+    {"label": "Exterior Lighting", "text": "Schuler Shook"},
+    {"label": "Landscape Design", "text": "Site Design Group, Olin"},
+    {"label": "My Role", "text": "Project Architect"},
+    {"text": "Rehabilitation of over 900,000 SF, 35-story landmarked tower and adjoining buildings from office to luxury condominiums, retail, and associated uses. The tower and adjacent buildings were built starting in 1919, with the tower completed in 1923. Part of the work included scanning and documenting over 3,000 pages of existing blueprints and creating a BIM model from the contents. The building extends seven stories below ground to connect to abandoned underground coal tunnels, now used for electric main distribution."
+    },
+    {"label": "", "text": ""}
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/tribune_01.webp",
+      "caption": "View looking northeast - day"
+    },
+    {
+      "src": "assets/img/full/tribune_02.webp",
+      "caption": "View looking northeast - night"
+    },
+    {
+      "src": "assets/img/full/tribune_03.webp",
+      "caption": "Entry at west façade"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_05.webp",
+      "caption": "Landmarked tower in relation to other buildings in development"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_07.webp",
+      "caption": "Introduction of new courtyard"
+    },
+    {
+      "src": "assets/img/full/tribune_08.webp",
+      "caption": "Demolition for new courtyard"
+    },
+    {
+      "src": "assets/img/full/tribune_07.webp",
+      "caption": "New courtyard with tower in background"
+    },
+    {
+      "src": "assets/img/full/tribune_09.webp",
+      "caption": "Interior demolition"
+    },
+    {
+      "src": "assets/img/full/tribune_11.webp",
+      "caption": "New north elevation and new side entrance"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_03.webp",
+      "caption": "Detailing showing existing (grey) and new elements"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_08.webp",
+      "caption": "Full building section and elevators"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_09.webp",
+      "caption": "South elevation"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_10.webp",
+      "caption": "West elevation"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_11.webp",
+      "caption": "North elevation"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_12.webp",
+      "caption": "East elevation and section"
+    },
+    {
+      "src": "assets/img/full/tribune_05.webp",
+      "caption": "Enlarged view of Sketchup model rendering"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_04.webp",
+      "caption": "'Stones of the World' relocation elevations"
+    },
+    {
+      "src": "assets/img/full/tribune_06.webp",
+      "caption": "Level 7 amenity deck behind refurbished Tribune Tower sign"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_01.webp",
+      "caption": "Typical tower floor plan"
+    },
+    {
+      "src": "assets/img/full/tribunedetail_13.webp",
+      "caption": "Example unit layout in Tower"
+    },
+    {
+      "src": "assets/img/full/tribune_04.webp",
+      "caption": "Buttress view"
+    }
+  ],
+  "links": [
+    {
+      "label": "SCB Project website",
+      "url": "https://scb.com/project/tribune-tower-conversion/"
+    }
+  ]
+}

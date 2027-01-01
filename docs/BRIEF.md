@@ -25,56 +25,55 @@ No build step, frameworks, bundlers, npm dependencies or CDN scripts.
 No server-side code.
 One page, index.html. All content comes from JSON in data/.
 JavaScript lives in assets/js/skyline.js unless there is a clear reason to split it.
-Background is --paper everywhere, [ASSUMPTION] including the night view.
+Background is --paper, except the night view, which uses --night-sky with the night colour tokens.
 Every spacing, size, colour and timing value is a token, defined once in style.css.
 One design at every width. [ASSUMPTION] Phone tuning stays deferred; build for laptop and desktop first.
 Everything works with the keyboard alone.
 The repository is public. Add nothing the owner would not publish.
 3. The skyline
-3.1 Canvas, zoom and pan
+3.1 Canvas
 The whole skyline is visible at once in one window. No page scrolling. Buildings and gaps scale together by one factor so the widest, tallest layout fits.
 One thin ground line (--ground-line) spans the window at --ground-position.
 No header, footer, fills or decoration beyond what this brief names.
-The visitor can zoom in with wheel or pinch and drag to pan. [ASSUMPTION] Keyboard: +, -, 0 to reset, arrows to pan. Focusing an off-screen building pans to it.
-Minimum zoom is the fitted view. Panning stops at the skyline's edges.
-Zoom never goes past sharp: stop when one image file pixel covers one device pixel, or at --max-zoom, whichever comes first. Base this on the current devicePixelRatio.
-Browser zoom from the menu cannot be limited by the page.
-A drag is not a click. The sun and the strip stay put and do not zoom.
+The site has no zoom or pan. Browser zoom from the menu cannot be limited by the page.
 3.2 Buildings
 Ordered by sortDate, left to right.
-Spacing is set by hand with gapAfter in data/skyline.json, in pixels at base size. Without it, --building-gap applies. Order stays by sortDate.
+Buildings line up edge to edge. horizPos in data/skyline.json moves only its own building, in pixels at base size (negative left, positive right). Order stays by sortDate.
+Later dates draw on top; the optional layer number overrides this (higher is in front).
 Each building's bottom edge sits exactly on the ground line.
 Size is set per entry with scale, a percentage in data/skyline.json (default 100). Base height = --base-height × scale, and width follows, so the whole image scales evenly. There is no real height data, and heights are never shown.
 Never upscale at the fitted view.
-Each view packs its own entries and applies their gaps, so hidden projects leave no holes.
+Each view packs its own entries and applies their offsets, so hidden projects leave no holes.
 A building is a button. [ASSUMPTION] Its clickable area is the image's rectangle.
 3.3 Hover and focus
 Hovering or keyboard-focusing a building shows a faint vertical line (--leader-line) rising from its top, with informational text above it.
-Text: title, year and any hoverText lines.
+Text: title, year and any hoverText lines. Optional textX and textY move it, in screen pixels (positive is right and down).
 Only one is visible at a time, and it must stay within the window.
 [ASSUMPTION] On touch, the first tap shows it and the second opens the strip.
 3.4 Sun, moon and the flip
 [ASSUMPTION] The sun is a fixed button at the top right. The concept sketch does not show one.
 Clicking the sun turns it into a moon and flips the skyline. Clicking the moon reverses it.
+At night, “UNBUILT PROJECTS” sits centred on the ground line in --ground-label.
+By day, the ground line carries the owner's name (left), phone (centre) and email (right), at --ground-label-size.
 The flip must be visible: [ASSUMPTION] a CSS 3D rotation of the whole skyline about the ground line.
 Built buildings sit above the line. Unbuilt ones are placed mirrored below it, so they stand upright after the rotation.
 The two skylines are only ever seen together during the flip. At rest the other one is hidden, unclickable and out of the Tab order.
 Text is never shown mirrored. Hover text is hidden during the flip.
 With prefers-reduced-motion, swap instantly.
-[ASSUMPTION] The flip first resets zoom to the fitted view.
 3.5 Sky objects (personal projects)
 Entries with type: "sky" appear in the sky, using their own asset.
 They will move and appear only from time to time. For now they are static and always visible; movement is designed later.
 [ASSUMPTION] Their static horizontal position follows sortDate.
 [ASSUMPTION] They show in both day and night views, and stay upright during the flip.
 They are buttons with hover and focus text, at least --touch-target across, and open a strip.
+On touch, the first tap stops the object and shows its text; a second tap within --tap-window opens the strip, otherwise it drifts on.
 4. The strip
 Clicking a building or sky object opens a horizontal bar --strip-height high, spanning the window.
 [ASSUMPTION] It is vertically centred in the window, and shrinks to fit windows shorter than the token.
 [ASSUMPTION] The first image is centred horizontally over the clicked item; content flows rightward.
 Order: first image, text column, remaining images, then quotes and links.
 Images are --full-height tall, ordered naturally by file name (_2 before _10), captions beneath, separated by --strip-gap.
-Native horizontal scroll. A vertical wheel over the strip scrolls it and never zooms the skyline, including at either end.
+Native horizontal scroll. A vertical wheel over the strip scrolls it, including at either end.
 The skyline behind fades to --behind-opacity. Opening moves nothing in it.
 One strip at a time. It closes with its ✕, Escape, Back, clicking the same item, or clicking empty space. [ASSUMPTION] The ✕ sits at the strip's top right, clear of the sun.
 Focus moves into the strip on open and returns to the item on close. Focus is not trapped.
@@ -96,7 +95,7 @@ json
     "asset": "assets/img/thumbs/parkline.webp",
     "hoverText": [],
     "scale": 100,
-    "gapAfter": 24
+    "horizPos": 0
   }
 ]
 
@@ -104,7 +103,7 @@ json
 
 type: "building" or "sky". built: required for buildings.
 asset: relative path. If it is missing or fails to load, show a labelled outline, never a broken image, and report it.
-hoverText, scale, gapAfter: optional.
+hoverText, scale, horizPos, layer, textX, textY: optional.
 side, startDate, endDate and thumb are no longer used for layout.
 Only buildings and sky objects exist. Remove all other entries from skyline.json; some may return as sky objects when the owner says.
 data/entries/<slug>.json
@@ -142,13 +141,13 @@ All paths are relative and never start with /. [ASSUMPTION] img/sky/ is new. Old
 
 9. Out of scope
 
-Filters, search, wordmark and about/contact, phone layout, CMS, forms, analytics, custom domain, general dark mode, languages, animation libraries, WebGL, automated deployment.
+Filters, search, about page, phone layout, CMS, forms, analytics, custom domain, general dark mode, languages, animation libraries, WebGL, automated deployment.
 
 10. Build order and definition of done
 
 Build in this order, stopping for the owner's review after each:
 
-Ground line and built buildings from real data. Done when bottoms sit on the line, order follows sortDate, and the whole skyline fits any desktop window, gapAfter changes spacing, and zoom stops before pixelation.
+Ground line and built buildings from real data. Done when bottoms sit on the line, order follows sortDate, and the whole skyline fits any desktop window, horizPos moves a building.
 Hover and focus text.
 Strip and deep links.
 Sun, moon, flip and unbuilt projects. Done when the other skyline is never visible or reachable at rest.

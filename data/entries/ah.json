@@ -3,9 +3,10 @@
   "title": "Arbor House",
   "address": "25 E Algonquin Rd. Arlington Heights, IL",
   "fields": [
-    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
     {"label": "Owner", "text": "Bradford Allen"},
     {"label": "Co-Developer", "text": "TRMC (affiliate to TRA)"},
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "Structural Engineer", "text": "Thornton Tomasetti"},
     {"label": "General Contractor", "text": "Clark Construction"},
     {"label": "My Role", "text": "Senior Architect"},
     {"text": "New 8-story apartment complex at south gateway into Village. 3.8-acre site development. 500,000 SF building, 301 apartments with 10% affordable."

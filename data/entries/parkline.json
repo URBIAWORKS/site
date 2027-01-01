@@ -3,8 +3,9 @@
   "title": "Parkline Chicago",
   "address": "50-60 E Randolph St. Chicago, IL",
   "fields": [
-    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
     {"label": "Client", "text": "TRMC (affiliate to TRA)"},
+    {"label": "Architect", "text": "Thomas Roszak Architecture (TRA)"},
+    {"label": "Structural Engineer", "text": "Thornton Tomasetti"},
     {"label": "General Contractor", "text": "Clark Construction"},
     {"label": "My Role", "text": "Project Architect"},
     {"text": "New 26-story apartment tower in Chicago's West Loop, at Randolph and Wabash. 300,000 SF, 190 apartments and 24 penthouse apartments."

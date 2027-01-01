@@ -1,0 +1,41 @@
+{
+  "slug": "house",
+  "title": "Charleston XXI - House Design Competition",
+  "address": "La Fox, IL",
+  "fields": [
+    {"label": "School", "text": "Saint Charles East High School"},
+    {"label": "Teacher", "text": "Mark Vitali"},
+    {"label": "Supervising Architect", "text": "Marshall Architects"},
+    {"label": "Builder", "text": "STC East HS - Building Trades Class"},
+    {"text": "The design was my winning entry in a competition between the architecture classes of the town's two high schools. I spent the following summer refining the plans and building my AutoCAD skills alongside a local architect to get them ready for permit. St. Charles East High School's building trades class built the house the next year. The house is in a subdivision where every house looked nearly the same, and I wanted it to look different from the start. The project taught me that a façade can only say so much; most of the imagination happens inside. The first floor departs from the neighborhood's cookie-cutter plan: the dining room and study open at angles onto the rooms that are actually used most, rather than sitting as separate boxes, and the basement stair is kept open so the foyer and great room feel larger than they are. Upstairs, closets and bathrooms are placed between the bedrooms, giving each one acoustic privacy."
+    }
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/house_04.webp",
+      "caption": "Street view"
+    },
+    {
+      "src": "assets/img/full/house_05.webp",
+      "caption": "Front elevation"
+    },
+    {
+      "src": "assets/img/full/house_01.webp",
+      "caption": "First floor plan"
+    },
+    {
+      "src": "assets/img/full/house_02.webp",
+      "caption": "Second floor plan"
+    },
+    {
+      "src": "assets/img/full/house_03.webp",
+      "caption": "Building section"
+    }
+  ],
+  "links": [
+    {
+      "label": "",
+      "url": ""
+    }
+  ]
+}

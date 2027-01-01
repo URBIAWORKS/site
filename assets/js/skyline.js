@@ -4,8 +4,9 @@
 
   var items = [], stage, flipper, ground, info, sun;
   var strip = null, stripClose = null, open = null, night = false;
-  var z = 1, px = 0, py = 0, f = 1, drag = null, moved = false;
+  var f = 1;
   var hashPushedByUs = false, missing = [];
+  var disarm = null;   /* releases the sky object waiting for its second tap */
 
   /* ---------- helpers ---------- */
 
@@ -75,21 +76,23 @@
     var gy = innerHeight * token('--ground-position') / 100;
     var gl = token('--ground-line-width');
     var pad = token('--edge-padding');
-    var gap = token('--building-gap');
     var tall = 1, wide = 1;
 
     var rows = views().map(function (list) {
-      var x = 0, last = 0;
+      /* Buildings line up edge to edge in date order. horizPos (px at base
+         size) nudges only its own building: negative left, positive right. */
+      var x = 0, min = Infinity, max = -Infinity;
       list.forEach(function (i) {
         size(i);
-        i.x = x;
-        last = (i.e.gapAfter != null) ? i.e.gapAfter : gap;
-        x += i.w + last;
+        i.x = x + (i.e.horizPos || 0);
+        x += i.w;
+        min = Math.min(min, i.x);
+        max = Math.max(max, i.x + i.w);
         if (i.h > tall) tall = i.h;
       });
-      var total = Math.max(0, x - last);
+      var total = list.length ? max - min : 0;
       if (total > wide) wide = total;
-      return { list: list, total: total };
+      return { list: list, total: total, min: list.length ? min : 0 };
     });
 
     /* Buildings stand on the top edge of the ground line, so they get the
@@ -97,21 +100,17 @@
     f = Math.min(1, (W - 2 * pad) / wide,
       (gy - gl - token('--sky-clearance')) / tall);
 
-    var k = f * z;
-    var limX = Math.max(0, (wide * k - W) / 2 + pad);
-    var limY = (z - 1) * gy;
-    px = (z === 1) ? 0 : Math.max(-limX, Math.min(limX, px));
-    py = (z === 1) ? 0 : Math.max(-limY / 2, Math.min(0, py));
+    var k = f;
 
     /* The flipper's origin is the building baseline: the top of the line. */
-    flipper.style.top = (gy + py - gl) + 'px';
-    ground.style.top = (gy + py - gl) + 'px';
+    flipper.style.top = (gy - gl) + 'px';
+    ground.style.top = (gy - gl) + 'px';
 
     rows.forEach(function (row) {
-      var left = (W - row.total * k) / 2 + px;
+      var left = (W - row.total * k) / 2;
       row.list.forEach(function (i) {
         var s = i.node.style;
-        s.left = (left + i.x * k) + 'px';
+        s.left = (left + (i.x - row.min) * k) + 'px';
         s.width = i.w * k + 'px';
         s.height = i.h * k + 'px';
         s.top = (i.e.built ? -i.h * k : 0) + 'px';
@@ -144,52 +143,11 @@
     });
   }
 
-  /* ---------- zoom and pan ---------- */
-
-  /* Stop zooming once one file pixel covers one device pixel. */
-  function zoom(by, cx, cy) {
-    if (document.body.classList.contains('has-strip')) return;
-
-    var max = token('--max-zoom');
-    items.forEach(function (i) {
-      if (i.img && i.img.naturalHeight) {
-        max = Math.min(max, i.img.naturalHeight / (i.h * f * devicePixelRatio));
-      }
-    });
-    max = Math.max(1, max);
-
-    var nz = Math.max(1, Math.min(max, z * by));
-    var r = nz / z;
-    /* Anchor the zoom to the building baseline, not the window bottom. */
-    var gy = innerHeight * token('--ground-position') / 100 - token('--ground-line-width');
-
-    px = (cx - innerWidth / 2) * (1 - r) + px * r;
-    py = (cy - gy) * (1 - r) + py * r;
-    z = nz;
-    layout();
-  }
-
-  /* Focusing an off-screen item pans it back into the window. */
-  function panTo(i) {
-    var r = i.node.getBoundingClientRect();
-    var dx = 0, dy = 0;
-    if (r.left < 0) dx = -r.left;
-    else if (r.right > innerWidth) dx = innerWidth - r.right;
-    if (r.top < 0) dy = -r.top;
-    else if (r.bottom > innerHeight) dy = innerHeight - r.bottom;
-    if (!dx && !dy) return;
-    px += dx;
-    py += dy;
-    layout();
-    show(i);
-  }
-
   /* ---------- day / night ---------- */
 
   function setNight(on, animate) {
     if (on === night && animate) return;
     night = on;
-    z = 1; px = 0; py = 0;
     info.hidden = true;
     if (items.length) layout();
 
@@ -225,20 +183,28 @@
     if (!i.sky) {
       len = Math.max(0, Math.min(token('--leader-length'), r.top - textH - margin * 2));
     }
+    /* Per-entry nudges in screen px: textX + is right, textY + is down.
+       Raising a building's text lengthens its line so they stay connected. */
+    var dx = i.e.textX || 0, dy = i.e.textY || 0;
+    var drop = dy;
+    if (!i.sky) {
+      drop = Math.max(0, dy - len);
+      len = Math.max(0, len - dy);
+    }
     info.style.setProperty('--len', len + 'px');
 
     var H = textH + (len ? len + margin : 0);
 
-    var left = r.left + r.width / 2;
+    var left = r.left + r.width / 2 + dx;
     left = Math.max(half + margin, Math.min(innerWidth - half - margin, left));
     info.style.left = left + 'px';
 
     if (i.sky) {
       var top = r.bottom + H;
       if (top > innerHeight - margin) top = Math.max(H + margin, r.top);
-      info.style.top = top + 'px';
+      info.style.top = (top + drop) + 'px';
     } else {
-      info.style.top = Math.max(H + margin, r.top) + 'px';
+      info.style.top = (Math.max(H + margin, r.top) + drop) + 'px';
     }
   }
 
@@ -253,7 +219,7 @@
     var rise = between(4, 12);            /* px of up and down */
 
     var moves = [
-      node.animate([{ left: '-30vw' }, { left: '130vw' }],
+      node.animate([{ left: '-44px' }, { left: '100vw' }],
         { duration: cross, delay: -between(0, cross), iterations: Infinity }),
       node.animate([{ translate: '0 ' + -rise + 'px' }, { translate: '0 ' + rise + 'px' }],
         { duration: bob, delay: -between(0, bob), iterations: Infinity,
@@ -263,28 +229,60 @@
     function pause() { moves.forEach(function (m) { m.pause(); }); }
     function play() { moves.forEach(function (m) { m.play(); }); }
 
-    node.addEventListener('pointerenter', pause);
-    node.addEventListener('pointerleave', play);
+    /* Touch is handled in bind(), which holds the object between taps. */
+    node.hold = pause;
+    node.release = play;
+    node.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') pause(); });
+    node.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') play(); });
     node.addEventListener('focus', function () {
       if (node.matches(':focus-visible')) pause();
     });
     node.addEventListener('blur', play);
   }
   function bind(i) {
-    var n = i.node, touch = false, armed = false;
+    var n = i.node, touch = false, armed = false, timer = 0;
+
+    function hold() { if (n.hold) n.hold(); }
+    function release() {
+      clearTimeout(timer);
+      armed = false;
+      disarm = null;
+      info.hidden = true;
+      if (n.release) n.release();
+    }
+
+    /* Sky objects on touch: tap, then tap again within --tap-window. */
+    function skyTap() {
+      if (armed) { release(); openEntry(i); return; }
+      if (disarm) disarm();
+      hold();
+      armed = true;
+      disarm = release;
+      show(i);
+      timer = setTimeout(release, token('--tap-window', 2000));
+    }
 
     n.onpointerenter = function (e) { if (e.pointerType !== 'touch') show(i); };
     n.onpointerleave = function (e) { if (e.pointerType !== 'touch') info.hidden = true; };
     n.onpointerdown = function (e) {
       touch = e.pointerType === 'touch';
+      if (i.sky) {
+        if (touch) hold();   /* stop it sliding out from under the finger */
+        return;
+      }
       armed = !info.hidden && info.firstChild &&
         info.firstChild.textContent === i.e.title;
     };
-    n.onfocus = function () { show(i); panTo(i); };
-    n.onblur = function () { info.hidden = true; touch = false; };
+    n.onfocus = function () { show(i); };
+    n.onpointercancel = function () { if (i.sky && !armed && n.release) n.release(); };
+    n.onblur = function () {
+      if (i.sky && armed) release();
+      info.hidden = true;
+      touch = false;
+    };
     n.onclick = function (e) {
       e.stopPropagation();
-      if (moved && e.detail) return;
+      if (i.sky && touch && e.detail) { skyTap(); return; }
       if (touch && !armed) { armed = true; show(i); return; }
       openEntry(i);
     };
@@ -471,6 +469,27 @@
     stage.className = 'skyline';
     stage.textContent = '';
 
+    /* Outline filter, used from CSS as filter: url(#outline). Pixels under
+       about 40% opacity are ignored. stdDeviation = line thickness in px. */
+    document.body.insertAdjacentHTML('beforeend',
+      '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
+      '<filter id="outline">' +
+      '<feComponentTransfer in="SourceAlpha" result="solid">' +
+      '<feFuncA type="discrete" tableValues="0 0 1 1 1"/></feComponentTransfer>' +
+      /* Blur, then sharpen the alpha: a smooth, rounded line. */
+      '<feGaussianBlur in="solid" stdDeviation="1"/>' +
+      '<feComponentTransfer><feFuncA type="linear" slope="8" intercept="-0.8"/></feComponentTransfer>' +
+      '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter></svg>');
+
+    /* Text over the ground line, day view only. */
+    document.body.insertAdjacentHTML('beforeend',
+      '<div class="ground-labels">' +
+      '<span>Adrien Binet</span>' +
+      '<a href="tel:+13128024955">(312) 802-4955</a>' +
+      '<a href="mailto:AdrienBinet@pm.me">AdrienBinet@pm.me</a>' +
+      '</div>');
+
     ground = el('div', 'ground', stage);
     flipper = el('div', 'flipper', stage);
 
@@ -495,6 +514,8 @@
         it.node = el('button', sky ? 'bird' : 'building ' + (e.built ? 'built' : 'unbuilt'),
           sky ? document.body : flipper);
         it.node.type = 'button';
+        /* Optional "layer": higher numbers sit in front. Default is date order. */
+        if (!sky && e.layer != null) it.node.style.zIndex = e.layer;
         it.node.setAttribute('aria-label', e.title + (e.year ? ', ' + e.year : ''));
 
         if (sky) {
@@ -528,69 +549,18 @@
       el('p', '', stage, 'Could not load the skyline.');
     });
 
-    window.addEventListener('resize', function () { z = 1; px = py = 0; layout(); });
+    window.addEventListener('resize', layout);
     window.addEventListener('hashchange', route);
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { goClose(); return; }
-      if (strip) return;
-
-      var step = token('--pan-step', 40);
-      var pan = {
-        ArrowLeft: [step, 0], ArrowRight: [-step, 0],
-        ArrowUp: [0, step], ArrowDown: [0, -step]
-      }[e.key];
-      if (pan) { e.preventDefault(); px += pan[0]; py += pan[1]; layout(); }
-      if (e.key === '+' || e.key === '=') zoom(1.25, innerWidth / 2, innerHeight / 2);
-      if (e.key === '-') zoom(0.8, innerWidth / 2, innerHeight / 2);
-      if (e.key === '0') { z = 1; px = py = 0; layout(); }
     });
 
+    /* Stop trackpad pinch and Ctrl + wheel from zooming the page. */
     stage.addEventListener('wheel', function (e) {
-      e.preventDefault();
-      zoom(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY);
+      if (e.ctrlKey) e.preventDefault();
     }, { passive: false });
 
-    var points = new Map(), span = 0;
-
-    stage.addEventListener('pointerdown', function (e) {
-      points.set(e.pointerId, e);
-      drag = { x: e.clientX, y: e.clientY };
-      moved = false;
-      span = 0;
-    });
-
-    window.addEventListener('pointermove', function (e) {
-      if (!points.has(e.pointerId)) return;
-      points.set(e.pointerId, e);
-
-      if (points.size === 2) {
-        var p = Array.from(points.values());
-        var d = Math.hypot(p[0].clientX - p[1].clientX, p[0].clientY - p[1].clientY);
-        if (span) zoom(d / span, (p[0].clientX + p[1].clientX) / 2,
-          (p[0].clientY + p[1].clientY) / 2);
-        span = d;
-        moved = true;
-        return;
-      }
-
-      if (!drag) return;
-      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
-      moved = true;
-      px += dx; py += dy;
-      drag = { x: e.clientX, y: e.clientY };
-      layout();
-    });
-
-    ['pointerup', 'pointercancel'].forEach(function (t) {
-      window.addEventListener(t, function (e) {
-        points.delete(e.pointerId);
-        span = 0;
-        drag = null;
-      });
-    });
-
-    stage.addEventListener('click', function () { if (!moved) goClose(); });
+    stage.addEventListener('click', function () { goClose(); });
   });
 })();

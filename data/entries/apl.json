@@ -1,0 +1,50 @@
+{
+  "slug": "apl",
+  "title": "Aurora Public Library - Santori Library",
+  "address": "Aurora, IL",
+  "fields": [
+    {"label": "Client", "text": "Aurora Public Library"},
+    {"label": "Architect and Engineering", "text": "Cordogan, Clark & Associates (CCA)"},
+    {"label": "General Contractor", "text": "R.C. Wegman"},
+    {"label": "My Role", "text": "Lead draftsman"},
+    {"text": "New public downtown library to act as the headquarters for the Aurora library system. Three levels including offices and space for expansion on the third floor."
+    },
+    {"label": "Sustainability", "text": "LEED Certified"}
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/apl_01.webp",
+      "caption": "View looking southwest at north entrance and sculpture"
+    },
+    {
+      "src": "assets/img/full/apl_02.webp",
+      "caption": "Atrium under construction"
+    },
+    {
+      "src": "assets/img/full/apl_03.webp",
+      "caption": "Atrium with 'Dreamcatcher' sculpture"
+    },
+    {
+      "src": "assets/img/full/apl_04.webp",
+      "caption": "Monumental stairs with glass deluge system"
+    },
+    {
+      "src": "assets/img/full/apl_05.webp",
+      "caption": "Level 2 reception desk"
+    },
+    {
+      "src": "assets/img/full/apl_06.webp",
+      "caption": "South façade at night"
+    },
+    {
+      "src": "assets/img/full/apl_07.webp",
+      "caption": "View looking southwest at north entrance at night"
+    }
+  ],
+  "links": [
+    {
+      "label": "CCA Project website",
+      "url": "https://www.cordoganclark.com/civic/projects_civic_aurora_public_library.html"
+    }
+  ]
+}

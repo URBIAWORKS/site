@@ -1,0 +1,62 @@
+{
+  "slug": "butler",
+  "title": "Butler University - Irgington House",
+  "address": "Indianapolis, IN",
+  "fields": [
+    {"label": "Client", "text": "Butler University"},
+    {"label": "Architect", "text": "Solomon Cordwell Buenz (SCB)"},
+    {"label": "Structural Engineer", "text": "Shiel Sexton"},
+    {"label": "My Role", "text": "PA - Exterior & S+MEP Coordination"},
+    {"text": "A structural wood-framed building. The 633-bed, LEED Gold residence hall is organized into a series of smaller, six to eight student pod-style communities. The residence hall fosters community-building by offering a variety of spaces that promote interaction. With its social and study lounges, shared laundry facilities, and a fitness studio, the building’s design encourages students to move throughout the building, allowing for encounters with other residents."
+    },
+    {"label": "Sustainability", "text": "LEED Gold"}
+  ],
+  "images": [
+    {
+      "src": "assets/img/full/butler_01.webp",
+      "caption": "Main entrance with conference hall in foreground"
+    },
+    {
+      "src": "assets/img/full/butlerdetail_01.webp",
+      "caption": "Concept sketches for facade and gutter integration"
+    },
+    {
+      "src": "assets/img/full/butler_02.webp",
+      "caption": "Entry facing campus"
+    },
+    {
+      "src": "assets/img/full/butlerdetail_03.webp",
+      "caption": "Concept detail sketch at entry vestibule"
+    },
+    {
+      "src": "assets/img/full/butler_03.webp",
+      "caption": "Entry from campus side showing façade language"
+    },
+    {
+      "src": "assets/img/full/butlerdetail_02.webp",
+      "caption": "Concept sketch of portals detail and movement"
+    },
+    {
+      "src": "assets/img/full/butler_05.webp",
+      "caption": "Conference Hall"
+    },
+    {
+      "src": "assets/img/full/butler_04.webp",
+      "caption": "Gathering space"
+    },
+    {
+      "src": "assets/img/full/butlerdetail_04.webp",
+      "caption": "Typical double room layout with shared bathroom"
+    },
+    {
+      "src": "assets/img/full/butler_06.webp",
+      "caption": "Dorm room"
+    }
+  ],
+  "links": [
+    {
+      "label": "SCB Project website",
+      "url": "https://scb.com/project/fairview-house/"
+    }
+  ]
+}
